@@ -545,6 +545,13 @@ rewritten.
   commit:
   1. "Push L, landing 24: the profile sentences and two stale README lines".
 
+- **2026-11-11**, push M, landing 25: J.R. stands for Judicial Review, one
+  commit through the operator's browser session on GitHub's upload page,
+  authored by the operator, the model Claude Opus 5.5, as the operator's
+  screen showed it (the operator's account), in a Claude cloud session linked
+  to the operator's PC; written by the project manager. The commit:
+  1. "Push M, landing 25: J.R. stands for Judicial Review".
+
 ## What this note does not do
 
 It does not rank the families and it does not count agreements. Where two

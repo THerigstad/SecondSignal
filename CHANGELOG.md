@@ -4,6 +4,14 @@ All notable changes to SecondSignal are documented here.
 
 ## [Unreleased]
 
+### Changed — 2026-11-11, J.R. stands for Judicial Review (landing 25)
+
+- The operator's ruling of 11 November 2026: the word "recursive" and its forms leave the three Security Division codexes, and J.R. now stands for Judicial Review. In `docs/codex/jr.md`, J.R. is "a tactician of logic, pattern forensics, and machine ethics", the training material is "Logic Audit Protocols (four-layer model)", the house escalates "a loop or logic anomaly", and the title is "four-layer logic audit, ethical edge cases"; `docs/codex/aya.md` and `docs/codex/orrin.md` name J.R. by the same title in their Family Linkage, as the cross-codex title test requires. Two retired lines quoted in J.R.'s v3.0 change log are now described in plain words. Each codex records the change in its own change log; Part A, the routing contract and every function are unchanged, and no edition number moves.
+- The August research record, `docs/research/research-to-architecture-2026-08.md`, keeps its words and gains a one-line note at the top: where it calls SecondSignal itself "recursive", that was the August description; its other uses of the word are research terms. The review prompt as sent, `evals/results/external-review/00-review-prompt.md`, stays byte for byte as it was, because a test pins every historical result.
+- `tests/test_p1_declared_ask.py`: the two pinned digests of the no-ask turn move, recorded beside the pins as before. The three codexes are governing files, so the release's specification hash covers them; the turn changes only through its audit row id.
+- The word stays where it is a standard technical term (for example, recursive revocation in ADR-0006, the threat model and the roadmap; Python's `RecursionError`; the fixture runner that scans folders recursively; the PAST-Bench paper's title) and in data kept as recorded: the gate's word lists and measurements, and the outside reviewers' returns.
+- Written by the project manager. No test is added or removed, so the public numbers do not move: 4,206 tests; 67 expected failures (50 documented gaps, 17 recorded dissents).
+
 ### Fixed — 2026-11-05, the profile sentences and two stale README lines (landing 24)
 
 - `evals/refresh_public_sentences.py` renders the operator's new LinkedIn wording with the exact numbers: the headline, the About paragraph that begins "Public since" and the Featured repository card. The invitation in both now asks for synthetic test cases (no real names, no real situations) filed as issues, instead of transcripts, so nobody posts a real crisis in public. A sixth place joins the five: the description of the SecondSignal project under Projects, which states the test and case counts. `tests/test_public_sentences.py` expects six sentences; `evals/public-sentences.md`, the two READMEs and the evaluation page say six.
