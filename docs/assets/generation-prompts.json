@@ -293,6 +293,20 @@
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
       "alt_text": "J.R.'s icon: a round pinboard with three pins joined by string into a triangle, the bottom string cut."
+    },
+    {
+      "file": "secondsignal-banner.png",
+      "sha256": "167608bc98beacd4793477efc6729c36dfdda566f82e9a09a670e48d881ebce7",
+      "pixels": "1584 x 396, RGB",
+      "generator": "composed by Claude Opus 5.5 on 21 December 2026 from secondsignal-house.png, cut to a band that keeps all seven rooms, with the doorway mark, the name and \"More ways forward.\" at the lower left over a soft shade, the words set in DM Sans; the operator placed the words by eye, down to the n of \"Signal\" standing on the corner of the stone bench; the banner at the top of the README; no portraits",
+      "alt_text": "SecondSignal: the house at dusk, with the doorway mark, the name and \"More ways forward.\""
+    },
+    {
+      "file": "icons-glossy.png",
+      "sha256": "876882bd1defa0db7cfb4976dab40b20ab51d8110d7c2c1c32b63f4a4fbe2c64",
+      "pixels": "1778 x 128, RGBA",
+      "generator": "the twelve icons as glossy tiles, each mark set like enamel or polished metal into a limestone key, in its character's colour; eight sheets drawn on 1 November 2026, by Gemini, ChatGPT, Grok, Qwen and Vibe from one written brief, pasted word for word, with the twelve marks and the house picture attached, and by Kimi (two runs) and Meta AI; shown to the operator under the letters A to H, and he chose one tile per icon by eye; which model drew each chosen tile is not on record; the brief, the eight sheets and the two pick sheets are in the operator's archive and are not committed; set in one row on 21 December 2026 by Claude Opus 5.5 from his 288-pixel copies, each tile at 128 pixels, in the order of the README's caption",
+      "alt_text": "The twelve icons, left to right: the house, Nikki, Cody, Vandal, Seren, Rowan, Ellis, Willow, the narrators, Orrin, Aya and J.R."
     }
   ],
   "sigil_brief": {
