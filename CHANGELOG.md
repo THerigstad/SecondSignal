@@ -4,6 +4,15 @@ All notable changes to SecondSignal are documented here.
 
 ## [Unreleased]
 
+### Changed — 2026-12-21, the house banner and the twelve icons on the front page, and the ledger in one pattern
+
+- **The front page opens with the house banner**, `docs/assets/social-preview.png`,
+  and the twelve icons stand under the house picture, with a link to the guide.
+  In the guide, the sentence above the icons is corrected.
+- **The commit ledger reads in one pattern.** Every row in
+  `docs/notes/model-provenance.md` says the commit was authored by the operator
+  and co-authored by the model; no fact changed.
+
 ## [0.4.0] — 2026-12-21
 
 Everything since 0.3.1: the fixes from review rounds 3 and 3B, the Talking

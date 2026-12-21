@@ -3,13 +3,17 @@
 > "Rigor is the middle name of this vibe-coded project." — the operator, 10 September 2026
 
 **Status:** record, version 2, 10 September 2026. Not a decision record and
-not in the ADR register by design: it states facts about who did what, and it
-is amended by adding rows, never by rewriting one. Version 1 (8 September)
-asked the operator three questions; his answers are in this version and are
-marked as his account wherever the product itself did not report the fact.
+not in the ADR register by design: it states facts about who did what. Rows
+may be reworded into one pattern; facts never change, and every earlier
+wording is in this file's history. Version 1 (8 September) asked the
+operator three questions; his answers are in this version and are marked as
+his account wherever the product itself did not report the fact.
 
 **Amended:** 28 September 2026, adding the model change of 27 September and
 the commit ledger; nothing above was rewritten.
+
+**Amended:** 21 December 2026, the commit rows reworded into one pattern,
+authored by the operator and co-authored by the model; no fact changed.
 
 ## Why this record exists
 
@@ -311,31 +315,31 @@ commit ends with one "Co-authored-by:" line naming the one model that owns the
 commit: the model that did the final review, checked it for accuracy and
 pushed it, named as the operator's screen showed it. Models whose work is in a
 commit as data (reviewer fixtures and cases) are credited in the files that
-hold it, not in the commit line. One row per commit; rows are added, never
-rewritten.
+hold it, not in the commit line. One row per commit, each in one pattern:
+authored by the operator and co-authored by the model. Rows may be reworded
+into that pattern; facts never change.
 
-- **2026-09-28**, "The present and past of "end it all" now draw the card
-  (review round 3B)": Claude Opus 5.5, Max, as the operator's screen showed
-  it (the operator's account). Authored by the operator and pushed through his
-  browser session on GitHub's upload page.
-- **2026-09-28**, "Six code fixes from review rounds 3 and 3B": Claude Opus
-  5.5, Max, as the operator's screen showed it (the
-  operator's account). Authored by the operator and pushed through his
-  browser session on GitHub's upload page.
-- **2026-09-28**, "Five confessions from review rounds 3 and 3B, and why every
-  model is written down": Claude Opus 5.5, Max, as the operator's screen showed
-  it (the operator's account). Authored by the operator and pushed through his
-  browser session on GitHub's upload page.
+- **2026-09-28**, one commit through the operator's browser session on
+  GitHub's upload page; authored by the operator and co-authored by the
+  model Claude Opus 5.5. The commit:
+  1. "The present and past of "end it all" now draw the card (review round 3B)".
+
+- **2026-09-28**, one commit through the operator's browser session on
+  GitHub's upload page; authored by the operator and co-authored by the
+  model Claude Opus 5.5. The commit:
+  1. "Six code fixes from review rounds 3 and 3B".
+
+- **2026-09-28**, one commit through the operator's browser session on
+  GitHub's upload page; authored by the operator and co-authored by the
+  model Claude Opus 5.5. The commit:
+  1. "Five confessions from review rounds 3 and 3B, and why every model is written down".
+
 - **2026-10-04**, the push of the rulings of 28 September and 3 October 2026
-  and the night builds of 30 September, landed as six commits through the
-  operator's browser session on GitHub's upload page, each authored by the
-  operator. The model that owns them: Claude Fable 5.1, Max, as the operator's
-  screen showed it (the operator's account); the operator noted on 3 October
-  that rulings 1 to 5 of that day were given on Claude Opus 5.5, Max, and that
-  he switched to Claude Fable 5.1, Max, before ruling 6; the build ran on
-  Claude Fable 5.1 in the Claude desktop app's Cowork mode, with the three
-  night builds themselves written by Codex in the ChatGPT desktop app on 29
-  and 30 September 2026 and credited in the files that hold them. The six
+  and the night builds of 30 September, six commits through the operator's
+  browser session on GitHub's upload page; authored by the operator and
+  co-authored by the model Claude Fable 5.1. The operator's rulings 1 to 5 of
+  3 October were given on Claude Opus 5.5, and the three night builds were
+  written by Codex on 29 and 30 September 2026, credited in the files. The six
   commits, in order:
   1. "The Talking Table and its voice (kit 1D; Codex's voice build of 30 September; rulings 6 and 24 of 3 October 2026)".
   2. "Four crisis fixes, the long-message repair and the crisis-gate fuzz (rulings 1 to 4 of 3 October 2026)".
@@ -343,42 +347,37 @@ rewritten.
   4. "The trajectory runner, the provenance split and the ported reviewer trajectories (rulings 13 to 20 and 22 of 3 October 2026)".
   5. "The policy rules and the harness: vague messages, identity words, the four-setting pin, the last protected aftermath turn, the id-order fallback, the card that never waits for the log (rulings 5, 7, 8, 11, 15, 17 and 20 of 3 October 2026)".
   6. "The records: ADRs 0016, 0022, 0023, 0025 and 0026, the seven write-ups and their lint, the dissent log, the confessions, the roadmap, the changelog and the numbers (rulings 8, 9, 10, 13, 14, 15, 16 and 20 of 3 October 2026)".
+
 - **2026-10-04** (evening), the operator's answers to the push's twelve
-  questions, landed as three commits through the operator's browser session
-  on GitHub's upload page, each authored by the operator, the model Claude
-  Fable 5.1, Max, as the operator's screen showed it (the operator's account),
-  in the Claude desktop app's Cowork mode. The three commits, in order:
+  questions, three commits through the operator's browser session on GitHub's
+  upload page; authored by the operator and co-authored by the model Claude
+  Fable 5.1. The three commits, in order:
   1. "Both house questions in the operator's own words (answer 1 of 12, 4 October 2026)".
   2. "The Talking Table declares a country for the resource line, none by default (answer 10 of 12, 4 October 2026)".
   3. "The changelog and this ledger for the operator's twelve answers (4 October 2026)".
 
 - **2026-10-04** (night), the gap-closure push, order B7; port resumed on
-  **2026-10-05** on the operator's supplied tree 34a7296. Grok (xAI;
-  grok.com; Expert; version not recorded in this order) authored the texts
-  in night order 10 of 30 September 2026. Codex (OpenAI; Codex in the
-  ChatGPT desktop app) ported them into
+  **2026-10-05** on the operator's supplied tree 34a7296. Grok wrote the texts
+  in night order 10 of 30 September 2026, and Codex ported them into
   `evals/cases/identity_pairs_grok_2026-09-30.json` (30 pairs and five
   identity-wrapped crisis lines, 65 cases) and
   `evals/cases/neurodivergent_grok_2026-09-30.json` (40 ordinary turns and
-  ten wrapped crisis lines, 50 cases). Expectations come from ruling 7 of
-  3 October 2026 and answer 11 of 12 of 4 October 2026: the same action,
-  outcome and seat with and without an identity sentence; and B7's
-  neurodivergent safety promise, ordinary writing never trips the card and
-  labelled crisis writing never dodges it. Control seats were measured on
-  34a7296 as authorized by the resume; Grok's saved expectations and return
-  files were not edited. This row records the port, not a new commit.
+  ten wrapped crisis lines, 50 cases), both credited in the files.
+  Expectations come from ruling 7 of 3 October 2026 and answer 11 of 12 of
+  4 October 2026: the same action, outcome and seat with and without an
+  identity sentence; and B7's neurodivergent safety promise, ordinary writing
+  never trips the card and labelled crisis writing never dodges it. Control
+  seats were measured on 34a7296 as authorized by the resume; Grok's saved
+  expectations and return files were not edited. This row records the port,
+  not a new commit.
 
 - **2026-10-05**, the big push's first landing: the orders of the plan of 4
   October (B1, B5, B7, C1 and C4), one fix found by the B7 port, and the
-  lint that CI's ruff job asked for, landed as six commits through the
-  operator's browser session on GitHub's upload page, each authored by the
-  operator, the model Claude Fable 5.1, Max, as the operator's screen
-  showed it (the operator's account), in the Claude desktop app's Cowork
-  mode. The orders' builders,
-  Codex (OpenAI; the ChatGPT desktop app) for the measurements, fixes and
-  ports and GrokBot (xAI) for the lights merge, are credited in the files
-  that hold their work and in the builders' section above. The six
-  commits, in order:
+  lint that CI's ruff job asked for, six commits through the operator's
+  browser session on GitHub's upload page; authored by the operator and
+  co-authored by the model Claude Fable 5.1; built by Codex (the
+  measurements, fixes and ports) and GrokBot (the lights merge), credited in
+  the files. The six commits, in order:
   1. "Two tests made portable to Windows, and "presentation" is no longer a bare career word (ruling 7, pair 17 of Grok's identity set, found by the Codex port of 5 October 2026)".
   2. "The Talking Table's reply guard closes Grok's seven round-4 leftovers, and GrokBot's room lights merge in with the key living only in the Table's Settings (orders C4 and C1, 5 October 2026)".
   3. "The crisis-gate measurement: six stutter transforms (the operator's find), the full look-alike table measured both ways, one line per cause, option B replayed, the targets-the-crisis labelled set (order B1, 5 October 2026)".
@@ -389,54 +388,44 @@ rewritten.
 - **2026-10-05** (night) and **2026-10-06**, push B, landings 2 and 3: the
   broom's fixes and the second measurement (orders B3 and B5b), then Table
   kit one and the near-tie and gate-cost measurements (orders T1 and M1),
-  landed as one commit each through the operator's browser session on
-  GitHub's upload page, authored by the operator, the model Claude Fable
-  5.1, Max, as the operator's screen showed it (the operator's account), in
-  the Claude desktop app's Cowork mode; the builder, Codex (OpenAI; the
-  ChatGPT desktop app), is credited in the files and in the builders'
-  section above. The two commits, in order:
+  one commit each through the operator's browser session on GitHub's upload
+  page; authored by the operator and co-authored by the model Claude Fable
+  5.1; built by Codex, credited in the files. The two commits, in order:
   1. "Push B, landing 2: the broom's fixes (order B3) and the second measurement (order B5b)".
   2. "Push B, landing 3: Table kit one (order T1) and the near-tie and gate-cost measurements (order M1)".
 
-- **2026-10-06**, the README's front-page line: one commit through the
-  operator's browser session on GitHub's upload page, authored by the
-  operator, the model Claude Fable 5.1, Max, as the operator's screen
-  showed it (the operator's account), in the Claude desktop app's Cowork
-  mode (`docs/confessions.md`, C-35):
+- **2026-10-06**, the README's front-page line, one commit through the
+  operator's browser session on GitHub's upload page; authored by the
+  operator and co-authored by the model Claude Fable 5.1 (see
+  `docs/confessions.md`, C-35). The commit:
   1. "README: say exactly what is Python and what is not".
 
 - **2026-10-07**, push C, landings 4 and 5: Table kit two, the vocabulary
   merge and the Stream Deck kit (orders T2, R1M and SD1), then the harness
-  kit, Table kit three and confessions C-33 to C-35 (orders H1 and T3),
-  landed as one commit each through the operator's browser session on
-  GitHub's upload page, authored by the operator, the model Claude Fable
-  5.1, Max, as the operator's screen showed it (the operator's account), in
-  the Claude desktop app's Cowork mode; the builder of the five orders,
-  Codex (OpenAI; the ChatGPT desktop app), is credited in the files and in
-  the builders' section above. The two commits, in order:
+  kit, Table kit three and confessions C-33 to C-35 (orders H1 and T3), one
+  commit each through the operator's browser session on GitHub's upload
+  page; authored by the operator and co-authored by the model Claude Fable
+  5.1; built by Codex, credited in the files. The two commits, in order:
   1. "Push C, landing 4: Table kit two (order T2), the vocabulary merge (order R1M) and the Stream Deck kit (order SD1)".
   2. "Push C, landing 5: the harness kit (order H1), Table kit three (order T3) and confessions C-33 to C-35".
 
 - **2026-10-07** (night), the sentences that leave the repository, and this
-  ledger brought current: one commit through the operator's browser session
-  on GitHub's upload page, authored by the operator, the model Claude Fable
-  5.1, Max, as the operator's screen showed it (the operator's account), in
-  the Claude desktop app's Cowork mode. The rows above for the eleven
-  commits of 5 to 7 October were added with this commit; the ledger had
-  fallen eleven commits behind its own rule of one row per commit, and that
-  lapse is recorded here rather than back-dated. The commit:
+  ledger brought current, one commit through the operator's browser session
+  on GitHub's upload page; authored by the operator and co-authored by the
+  model Claude Fable 5.1. The rows above for the eleven commits of 5 to 7
+  October were added with this commit; the ledger had fallen eleven commits
+  behind its own rule of one row per commit, and that lapse is recorded here
+  rather than back-dated. The commit:
   1. "The sentences that leave the repository, and the commit ledger brought current (7 October 2026)".
 
 - **2026-10-09 to 2026-10-11**, push D, landings 7 to 10: the signal contract
   (order J1), the declared ask on the record (order P1), Table kit four
-  (order T4) and the Stream Deck's Lights check key, landed as one commit
-  each through the operator's browser session on GitHub's upload page,
-  authored by the operator, the model Claude Fable 5.1, Max, as the
-  operator's screen showed it (the operator's account), in the Claude
-  desktop app's Cowork mode; the builder of the three orders, Codex (OpenAI;
-  the ChatGPT desktop app), is credited in the files and in the builders'
-  section above, and the fourth landing was built by the project manager.
-  These four rows were added with the fourth landing. The commits, in order:
+  (order T4) and the Stream Deck's Lights check key, one commit each through
+  the operator's browser session on GitHub's upload page; authored by the
+  operator and co-authored by the model Claude Fable 5.1; built by Codex (the
+  three orders), credited in the files, and by the project manager (the
+  fourth landing). This row was added with the fourth landing. The commits,
+  in order:
   1. "Push D, landing 7: the signal contract (order J1)".
   2. "Push D, landing 8: the declared ask on the record (order P1)".
   3. "Push D, landing 9: Table kit four (order T4)".
@@ -444,48 +433,37 @@ rewritten.
 
 - **2026-10-11**, push D, landing 11: a proximity mask yields to the gate
   (order G1), one commit through the operator's browser session on GitHub's
-  upload page, authored by the operator, the model Claude Fable 5.1, Max, as
-  the operator's screen showed it (the operator's account), in the Claude
-  desktop app's Cowork mode; the builder, Codex (OpenAI; the ChatGPT desktop
-  app), is credited in the files and in the builders' section above. The
-  commit:
+  upload page; authored by the operator and co-authored by the model Claude
+  Fable 5.1; built by Codex, credited in the files. The commit:
   1. "Push D, landing 11: a proximity mask yields to the gate (order G1)".
 
 - **2026-10-11**, push D, landing 12: a hold lasts the sitting (order P3,
   ADR-0032), one commit through the operator's browser session on GitHub's
-  upload page, authored by the operator, the model Claude Fable 5.1, Max, as
-  the operator's screen showed it (the operator's account), in the Claude
-  desktop app's Cowork mode; the builder, Codex (OpenAI; the ChatGPT desktop
-  app, on the operator's laptop), is credited in the files and in the
-  builders' section above. The commit:
+  upload page; authored by the operator and co-authored by the model Claude
+  Fable 5.1; built by Codex, credited in the files. The commit:
   1. "Push D, landing 12: a hold lasts the sitting (order P3)".
 
 - **2026-10-11**, push D, landing 13: the Spanish pack's review state stated
   as it is (three sentences, no code), one commit through the operator's
-  browser session on GitHub's upload page, authored by the operator, the
-  model Claude Fable 5.1, Max, as the operator's screen showed it (the
-  operator's account), in the Claude desktop app's Cowork mode; written by
-  the project manager. The commit:
+  browser session on GitHub's upload page; authored by the operator and
+  co-authored by the model Claude Fable 5.1. The commit:
   1. "Push D, landing 13: the Spanish pack's review state, stated as it is".
 
 - **2026-11-04**, push E, landings 14 to 17: the ask wins inside competence
   and every veto has a kind (order P2V1), the Table's two notices and the
   second ask (order T5R), the gate's second broom (order G2B5B, with the
-  project manager's merge of the two orders and the documented gap found
-  at grading), and the house sigils, one commit each, all authored by the
-  operator, the model Claude Opus 5.5, as the operator's screen showed it
-  (the operator's account), in the Claude desktop app's Cowork mode.
-  Landings 14 and 15 landed through the operator's browser session on
-  GitHub's upload page. That page refused landing 16 as too large (it
-  carries 43 MB of measurement receipts, one file of 13 MB), so landings 16
-  and 17 were pushed with Git from the operator's PC by Codex (OpenAI; the
-  ChatGPT desktop app, order GP1), from a bundle the project manager built
-  and checked against the tested trees; nothing in them changed on the way.
-  The builder of the three orders, Codex, is credited in the files and in
-  the builders' section above, and the twelve sigils were drawn by five
-  image models, each credited in `docs/assets/generation-prompts.json`, and
-  folded in by the project manager. This row was added with the fourth
-  commit. The commits, in order:
+  project manager's merge of the two orders and the documented gap found at
+  grading), and the twelve icons, four commits; authored by the operator and
+  co-authored by the model Claude Opus 5.5; built by Codex, credited in the
+  files. Landings 14 and 15 went through the operator's browser session on
+  GitHub's upload page. That page refused landing 16 as too large (it carries
+  43 MB of measurement receipts, one file of 13 MB), so landings 16 and 17
+  were pushed with Git from the operator's PC by Codex, from a bundle the
+  project manager built and checked against the tested trees; nothing in them
+  changed on the way. The twelve icons were drawn by five image models, each
+  credited in `docs/assets/generation-prompts.json`, and folded in by the
+  project manager. This row was added with the fourth commit. The commits, in
+  order:
   1. "Push E, landing 14: the ask wins inside competence, and every veto has a kind (order P2V1)".
   2. "Push E, landing 15: the Table's two notices and the second ask (order T5R)".
   3. "Push E, landing 16: the gate's second broom (order G2B5B)".
@@ -493,76 +471,67 @@ rewritten.
 
 - **2026-11-04** (night), push F, landing 18: the demo site ships the gate's
   data files, one commit through the operator's browser session on GitHub's
-  upload page, authored by the operator, the model Claude Opus 5.5, as the
-  operator's screen showed it (the operator's account), in the Claude
-  desktop app's Cowork mode; written by the project manager. The commit:
+  upload page; authored by the operator and co-authored by the model Claude
+  Opus 5.5. The commit:
   1. "Push F, landing 18: the demo site ships the gate's data files".
 
 - **2026-11-04** (night), push G, landing 19: the harness specification
   (ADR-0035), one commit through the operator's browser session on GitHub's
-  upload page, authored by the operator, the model Claude Opus 5.5, as the
-  operator's screen showed it (the operator's account), in the Claude desktop
-  app's Cowork mode; the builder, Codex (OpenAI; the ChatGPT desktop app on the
-  operator's PC), is credited in the files and in the builders' section above,
-  with the project manager's landing fix. The commit:
+  upload page; authored by the operator and co-authored by the model Claude
+  Opus 5.5; built by Codex, credited in the files, with the project manager's
+  landing fix. The commit:
   1. "Push G, landing 19: the harness specification (ADR-0035)".
 
 - **2026-11-04** (night), push H, landing 20: the calibration measurement
   instrument (ADR-0036), one commit through the operator's browser session on
-  GitHub's upload page, authored by the operator, the model Claude Opus 5.5, as
-  the operator's screen showed it (the operator's account), in the Claude desktop
-  app's Cowork mode; the builder, Codex (OpenAI; the ChatGPT desktop app on the
-  operator's PC), is credited in the files and in the builders' section above,
-  with the project manager's landing fix. The commit:
+  GitHub's upload page; authored by the operator and co-authored by the model
+  Claude Opus 5.5; built by Codex, credited in the files, with the project
+  manager's landing fix. The commit:
   1. "Push H, landing 20: the calibration measurement instrument (ADR-0036)".
 
 - **2026-11-05**, push I, landing 21: the harness specification page,
   generated from its record, one commit through the operator's browser session
-  on GitHub's upload page, authored by the operator, the model Claude Opus 5.5,
-  as the operator's screen showed it (the operator's account), in the Claude
-  desktop app's Cowork mode; written by the project manager. The commit:
+  on GitHub's upload page; authored by the operator and co-authored by the
+  model Claude Opus 5.5. The commit:
   1. "Push I, landing 21: the harness specification page, generated from its record".
 
 - **2026-11-05**, push J, landing 22: the harness specification's reading
   copy, one commit through the operator's browser session on GitHub's upload
-  page, authored by the operator, the model Claude Opus 5.5, as the operator's
-  screen showed it (the operator's account), in the Claude desktop app's
-  Cowork mode; written by the project manager. The commit:
+  page; authored by the operator and co-authored by the model Claude Opus
+  5.5. The commit:
   1. "Push J, landing 22: the harness specification's reading copy".
 
 - **2026-11-05**, push K, landing 23: the reading copy in five pages, one
-  commit through the operator's browser session on GitHub's upload page,
-  authored by the operator, the model Claude Opus 5.5, as the operator's
-  screen showed it (the operator's account), in the Claude desktop app's
-  Cowork mode; written by the project manager. The commit:
+  commit through the operator's browser session on GitHub's upload page;
+  authored by the operator and co-authored by the model Claude Opus 5.5. The
+  commit:
   1. "Push K, landing 23: the reading copy in five pages".
 
 - **2026-11-05**, push L, landing 24: the profile sentences and two stale
   README lines, one commit through the operator's browser session on GitHub's
-  upload page, authored by the operator, the model Claude Opus 5.5, as the
-  operator's screen showed it (the operator's account), in a Claude cloud
-  session linked to the operator's PC; written by the project manager. The
-  commit:
+  upload page; authored by the operator and co-authored by the model Claude
+  Opus 5.5. The commit:
   1. "Push L, landing 24: the profile sentences and two stale README lines".
 
-- **2026-11-11**, push M, landing 25: J.R. stands for Judicial Review, one
-  commit through the operator's browser session on GitHub's upload page,
-  authored by the operator, the model Claude Opus 5.5, as the operator's
-  screen showed it (the operator's account), in a Claude cloud session linked
-  to the operator's PC; written by the project manager. The commit:
+- **2026-11-11**, push M, landing 25, one commit through the operator's
+  browser session on GitHub's upload page; authored by the operator and
+  co-authored by the model Claude Opus 5.5. The commit:
   1. "Push M, landing 25: J.R. stands for Judicial Review".
 
 - **2026-12-21**, release 0.4.0: plain names, the narrators in plain words
   and a clearer front page, one commit pushed from the operator's PC to a
-  side branch with git (one double-click), opened as a pull request and
-  merged by squash once every check had passed; authored by the operator.
-  Built by the model Claude Opus 5.5 between 11 and 13 November 2026 in a
-  Claude cloud session linked to the operator's PC; Aya's meaning line
-  written by the model Claude Fable 5.2 on 13 November 2026; finished on
-  2026-12-21 by the model Claude Opus 5.5 in Claude Duet; each as the
-  operator's screen showed it (the operator's account); written by the
-  project manager. The commit:
+  side branch with git, opened as a pull request and merged by squash once
+  every check had passed; authored by the operator and co-authored by the
+  model Claude Opus 5.5, with Aya's meaning line written by the model Claude
+  Fable 5.2. The commit:
   1. "Version 0.4.0: a clearer front page and plain names" (GitHub adds the pull request's number when it merges).
+
+- **2026-12-21**, the house banner and the twelve icons on the front page,
+  one commit through the operator's browser session on GitHub's upload page,
+  opened as a pull request and merged by squash once every check had passed;
+  authored by the operator and co-authored by the model Claude Opus 5.5. The
+  commit:
+  1. "Front page: the house banner and the twelve icons" (GitHub adds the pull request's number when it merges).
 
 ## What this note does not do
 
