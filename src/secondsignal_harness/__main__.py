@@ -34,7 +34,7 @@ from .adapters import (
     XAIAdapter,
 )
 from .audit_log import AuditLog
-from .codex import CodexStore
+from .characters import CharacterStore
 from .harness import Harness
 from .prompt import PRESENTATION_WORDS
 
@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--present", action="append", default=[], metavar="ID=SETTING",
                         help="Presentation per persona: as_written, women, men or neither.")
     parser.add_argument("--audit-log", default="secondsignal-audit.jsonl", metavar="FILE")
-    parser.add_argument("--codex-dir", default=None, metavar="DIR")
+    parser.add_argument("--character-dir", "--codex-dir", dest="character_dir", default=None, metavar="DIR")
     parser.add_argument("--profiles", default=str(DEFAULT_PROFILE_DIR), metavar="DIR")
     parser.add_argument("--session", default=None, metavar="FILE", help="Turns from a file, one per line; '-' for stdin.")
     parser.add_argument("--max-turns", type=int, default=12)
@@ -114,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     harness = Harness(
         load_roster(Path(args.profiles)),
         _adapter(args.adapter, args.model, url=args.url, key_variable=args.key_variable),
-        CodexStore(args.codex_dir),
+        CharacterStore(args.character_dir),
         audit_log=AuditLog(args.audit_log),
         locale=args.locale,
         presentation=_presentation(args.present),

@@ -104,7 +104,7 @@ order must point the wrapper at the new harness module. The house-line near-copy
 predicate is a contiguous folded-word rule, not a semantic paraphrase detector;
 stored template slots are literal, while the copied Table predicate continues to
 recognize its seven rendered templates. Unreported model versions and missing
-locks in caller-supplied codex folders are recorded as null, never invented.
+locks in caller-supplied character file folders are recorded as null, never invented.
 Credential checks recognize identifier/token shapes and exclude arbitrary
 adapter state; spelling alone cannot identify every opaque secret. A seated
 presentation change necessarily changes the full prompt hash as well as the
@@ -203,7 +203,7 @@ visit-only behaviour and its "lasts for this visit" sentence were updated as tha
 behaviour change, with the old and new values on the changed lines. This is the first Hang On slice, not durable
 conversation recovery: submitted writing is recoverable in the open page, and
 Stop waiting cancels the view's wait, not an already-running vendor operation.
-Text previews come from the codexes; no real voice or vendor has been exercised.
+Text previews come from the character files; no real voice or vendor has been exercised.
 Keyboard order, labels and switch semantics are checked in the local browser
 tests, not claimed as a completed human assistive-technology or usability review.
 The Spanish pack remains unreviewed; its native review is pending, not under
@@ -349,7 +349,7 @@ aliases are being measured, and the recorded recovery gaps remain open.
   harness (a test holds the direction), so nothing under `src/secondsignal/`
   is a chatbot and the personas there exist only as routing profiles. The
   voice is the first part of the repository that sends what a person typed
-  off the machine: on every seated turn the conversation and the codex go
+  off the machine: on every seated turn the conversation and the character file go
   to the chosen vendor under that vendor's terms, and the vendor's own
   filters sit under the house's, so a vendor may refuse a turn the house
   would have seated, which the house reports as its failure line and the
@@ -656,7 +656,7 @@ aliases are being measured, and the recorded recovery gaps remain open.
 
 ## Review material not yet in the repository
 
-The five Security Division round-1 returns (7 to 8 September) and the ten
+The five round-1 returns on the narrators' records (7 to 8 September) and the ten
 round-2 returns (8 to 10 September) are in the operator's archive, unedited,
 and are not committed here yet; the fixtures they carried are, verbatim,
 with each reviewer named, and the rulings are in the dissent log.
@@ -687,7 +687,7 @@ with no neutral fallback, and since the operator's rider of 3 October 2026
 men never hears a woman's voice. The house's regulated re-offers and persistent
 per-person choices are future work. Decision 10's character write-ups were
 fixed on 4 October 2026 (ruling 9: the sixteen approved sentence rewrites, and
-a lint, `tests/test_codex_prose.py`, that refuses she or he for a character in
+a lint, `tests/test_character_prose.py`, that refuses she or he for a character in
 its own voice); a settings surface must still exist before closure. The two
 required reviewer fixtures (`r3-survivor-women-only-001`,
 `r3-0026-survivor-offer-001`) were absent from the archives supplied on

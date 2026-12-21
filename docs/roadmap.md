@@ -25,9 +25,9 @@ out (architecture phases, drawn from the
   profile by design (ADR-0014; ADR-0019, Proposed), and the pre-roster
   `agents/` folder was removed on 2026-09-08. The eval suite has grown past
   the fifty labeled cases this milestone asked for.
-- **M3.** The documentation pass: a system architecture write-up, the Lucid
+- **M3.** The documentation pass: a system architecture write-up, the house's
   orchestration-layer spec, and the character codices converted to markdown.
-  The ten codexes are in the tree in the two-part shape (`docs/codex/`) since
+  The ten character files are in the tree in the two-part shape (`docs/characters/`) since
   10 September 2026; the architecture write-up and the orchestration spec are
   not.
 - **M4.** The public flip: contributor / security / conduct docs, README badges,
@@ -91,16 +91,16 @@ lands with its fixtures or not at all.
 4. **Spanish.** The native review of es-419 (in progress), then the Spanish
    integrity, danger, separation and correction detectors that do not exist.
 5. **The dynamic narrator test.** ChatGPT's three-arm protocol, run by a
-   family other than the one that wrote the codex, with Kimi's eight seeds
+   family other than the one that wrote the character file, with Kimi's eight seeds
    and GLM's two injected-creed cases as the fixtures.
-6. **Review material into the repository.** The five Security Division
-   round-1 returns and the ten round-2 returns, sanitized under the
+6. **Review material into the repository.** The five round-1
+   returns on the narrators' records and the ten round-2 returns, sanitized under the
    repository's rules, under `evals/results/external-review/` as dated
    packages, so the reviews behind every fixture and ruling can be read.
-7. **Review round 3.** The ten codexes, ADR-0026 and ADR-0027 as a pair, the
+7. **Review round 3.** The ten character files, ADR-0026 and ADR-0027 as a pair, the
    amended ADR-0019, ADR-0022 and ADR-0023, and the rewritten sentences of
    R2-2; Kimi and GLM asked at their own doors. The Accepted flips for the
-   Security Division records are the operator's act after that round.
+   narrators' records are the operator's act after that round.
 8. **Intake and provenance (ADR-0022), then the ledger and the interlock
    (ADR-0023).** With the eighteen round-2 fixtures moving up from
    `evals/cases/deferred/` and GLM's settling test for the failure rule

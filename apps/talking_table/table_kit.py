@@ -90,16 +90,16 @@ def resources(locale):
     return {"text": resource_line(locale), "actions": actions}
 
 
-def presentation_samples(roster, codexes, presentations):
+def presentation_samples(roster, characters, presentations):
     """Read an existing signature line verbatim; presentations share the voice."""
     samples = {}
     for presentation in sorted(presentations):
         samples[presentation] = {}
         for persona in roster:
-            body = codexes.part_b(persona)
+            body = characters.part_b(persona)
             quote = next(line[2:] for line in body.splitlines() if line.startswith("> "))
             samples[presentation][persona] = {
-                "text": quote, "source": "docs/codex/" + persona + ".md",
+                "text": quote, "source": "docs/characters/" + persona + ".md",
                 "voice_available": False,
             }
     return samples

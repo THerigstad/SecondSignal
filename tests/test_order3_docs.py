@@ -123,20 +123,20 @@ def test_retired_acronym_headers_are_explicitly_historical(persona, acronym, for
     # Expectation flipped under ruling 9 of 3 October 2026: the operator dropped every acronym
     # header, so the retired-name acronym is gone from the header and the retired name lives
     # on only in the alias layer and the change log (it was labelled historical on 30 September).
-    text = _text(f"docs/codex/{persona}.md")
+    text = _text(f"docs/characters/{persona}.md")
     header = text.split("## Part A.", 1)[0]
     assert acronym not in header
     assert "Historical acronym" not in header
     assert former not in header.splitlines()[2], "the tagline under the title names no retired name"
     profile = json.loads(_text(f"src/secondsignal/profiles/{persona}.json"))
     assert former.lower() in profile["aliases"]
-    assert header.startswith(f"# {profile['display_name']} codex:")
+    assert header.startswith(f"# {profile['display_name']}: character file,")
 
 
 @pytest.mark.parametrize("persona", ["cody", "ellis", "nikki", "rowan", "seren", "vandal", "willow"])
 def test_family_split_logs_name_the_house_block_version_they_carry(persona) -> None:
-    text = _text(f"docs/codex/{persona}.md")
-    lock = json.loads(_text("docs/codex/house-block.lock.json"))
+    text = _text(f"docs/characters/{persona}.md")
+    lock = json.loads(_text("docs/characters/house-block.lock.json"))
     part_a = text.split("## Part A.", 1)[1].split("## Part B.", 1)[0]
     assert f"Version {lock['version']}," in part_a
     assert f"Part A, the house block v{lock['version']}, is added" in text

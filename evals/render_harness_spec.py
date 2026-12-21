@@ -93,8 +93,8 @@ COMPONENTS: dict[str, dict[str, Any]] = {
     "operational knowledge": {
         "title": "Operational knowledge",
         "lines": ("Operational", "knowledge"),
-        "note": "Codexes and the house block",
-        "plain": "Each persona's codex, the shared house block and the persona profiles are text "
+        "note": "Character files, house block",
+        "plain": "Each persona's character file, the shared house block and the persona profiles are text "
                  "the model sees. Guidance a model can read is advice, not enforcement, so every "
                  "safety check lives in code instead.",
     },
@@ -214,9 +214,24 @@ def _component_bullet(component: dict[str, Any], values: dict[str, Any]) -> str:
         parts.append(text["plain"].format(**values))
     if "detail" in text:
         parts.append(text["detail"].format(**values))
-    evidence = ", ".join(f"[`{path}`](../{path})" for path in component["evidence"])
+    evidence = ", ".join(_evidence_link(path) for path in component["evidence"])
     parts.append(f"Evidence: {evidence}.")
     return "- " + " ".join(parts)
+
+
+# Files the recorded sitting names that were renamed after it was recorded. The
+# page prints each path exactly as the record states it, so the record stays
+# byte-identical, and links to where the file lives now, so the link opens.
+RENAMED_SINCE_RECORDING = {
+    "src/secondsignal_harness/codex.py": ("src/secondsignal_harness/characters.py", "11 November 2026"),
+}
+
+
+def _evidence_link(path: str) -> str:
+    if path not in RENAMED_SINCE_RECORDING:
+        return f"[`{path}`](../{path})"
+    current, when = RENAMED_SINCE_RECORDING[path]
+    return f"[`{path}`](../{current}) (renamed `{current}` on {when})"
 
 
 def render_page(record: dict[str, Any], decision: str) -> str:

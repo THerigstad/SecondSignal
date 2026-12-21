@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 
 const source = readFileSync(new URL('../static/table.js', import.meta.url), 'utf8');
 const html = readFileSync(new URL('../static/index.html', import.meta.url), 'utf8');
-const phoneHtml = readFileSync(new URL('../static/sigils.html', import.meta.url), 'utf8');
+const phoneHtml = readFileSync(new URL('../static/icons.html', import.meta.url), 'utf8');
 const CARD = 'What you just wrote should be heard by a real person, not a character.';
 const flush = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setImmediate(resolve)); };
 const pending = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return {promise, resolve, reject}; };
@@ -125,7 +125,7 @@ async function page({phone = false} = {}) {
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox); vm.runInContext(source, sandbox, {filename: 'table.js'});
-  if (phone) for (const match of phoneHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(match[1], sandbox, {filename: 'sigils.html'});
+  if (phone) for (const match of phoneHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(match[1], sandbox, {filename: 'icons.html'});
   await flush();
   const turn = (extra = {}) => ({kind: 'reply', text: 'Take the next step.\n\nMore optional detail.', persona: 'nikki', display_name: 'Nikki', assist: null, house_lines: [], state: snapshot(), speech_token: null, verdict: {status: 'SHIP'}, decision: {obligations: []}, receipt: receipt(), ...extra});
   const send = async text => { ids.get('message').value = text; ids.get('composer').fire('submit'); await flush(); };

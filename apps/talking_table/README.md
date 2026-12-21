@@ -15,7 +15,7 @@ operator's rulings of 28 September and 3 October 2026.
 
 ## Start
 
-Clone the repository; the table needs the `src/`, profiles, packs and codex
+Clone the repository; the table needs the `src/`, profiles, packs and character file
 documents beside it and runs from the repository root. On Windows, open
 `apps/talking_table` and double-click **Start SecondSignal.bat**. It checks
 the Python launcher, then `python`, for Python 3.10 or newer, starts the local
@@ -107,7 +107,7 @@ jokes, quiet, a plan, or a person?” It previews declared keys and requires an
 explicit confirmation before adopting them. Skipping stores nothing.
 
 Before applying character presentation, text previews show a line from each
-character's existing codex in each presentation. A voice preview appears only
+character's existing character file in each presentation. A voice preview appears only
 when its presentation has a configured voice ID and voice access is ready; it
 uses the existing protected voice path. No preview text is generated.
 
@@ -338,14 +338,14 @@ revision, never the voice state or anything else that moves with a turn.
 ## Optional voice and lights
 
 Voice and room lights are optional, and the lights module and
-`static/sigils.html` are now in the tree. Lights start in pretend mode: they
+`static/icons.html` are now in the tree. Lights start in pretend mode: they
 choose the scene without sending anything to bulbs. Enter a Govee key only in
 the computer's Settings panel, **Lights key**, then turn on **Lights on real
 bulbs**; **Remember lights on this computer** protects it with this Windows
 account, otherwise **New session** or shutdown clears it. The key never belongs
 in a chat, a file in the tree, or a packet. The lights follow whoever the policy
 seats, and the crisis card is always white. A light failure never changes or
-delays a turn. The lights view opens at `/static/sigils.html`; its separate **Explain this turn**
+delays a turn. The lights view opens at `/static/icons.html`; its separate **Explain this turn**
 switch is off by default and adds no new explanation until enabled. When enabled,
 it uses the same receipt-to-plain-words formatter as the Table's Decision Card; the Stream Deck
 addresses in `LIGHTS.md` work too. Voice uses only checked replies and the

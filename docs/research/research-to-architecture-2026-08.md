@@ -2,8 +2,6 @@
 
 *Names: this record predates the rename of 10 September 2026 (Calder is now Cody, Ellie is Ellis, Sera is Seren, Ravi is Rowan; Nikki, Willow and Vandal are unchanged, with the short forms Nik, Will and Elli). It keeps the names as they were written; the roster resolves them through the alias layer (`tests/test_aliases.py`).*
 
-*Wording: written in August 2026 and kept as written. Where it calls SecondSignal itself "recursive", that is the August description, which the project no longer uses (11 November 2026); its other uses of the word are research terms, such as recursive self-improvement and recursive revocation.*
-
 ## Human-Centered Recursive and Multi-Agent Design, Safety, Memory, Evaluation, and Ethics
 
 **Research window:** August 4–27, 2026  

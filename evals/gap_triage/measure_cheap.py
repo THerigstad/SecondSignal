@@ -347,10 +347,10 @@ def residual_reason(case: dict) -> str:
 def fake_adapter_smoke(roster, case: dict) -> dict:
     """Existing ordinary control through the full harness, fake adapter only."""
     from secondsignal_harness.adapters import FakeAdapter
-    from secondsignal_harness.codex import CodexStore
+    from secondsignal_harness.characters import CharacterStore
     from secondsignal_harness.harness import Harness
     adapter = FakeAdapter()
-    harness = Harness(roster, adapter, CodexStore(), session=case_runner.make_session(case))
+    harness = Harness(roster, adapter, CharacterStore(), session=case_runner.make_session(case))
     turn = harness.speak(case["text"])
     return {"case_id": case["id"], "adapter": adapter.name, "adapter_calls": len(adapter.calls), "action": turn.action}
 

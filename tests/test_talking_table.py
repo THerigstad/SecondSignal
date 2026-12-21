@@ -21,7 +21,7 @@ import pytest
 from apps.talking_table import server
 from evals.run_fixtures import make_session
 from secondsignal.profiles import load_roster
-from secondsignal_harness import AuditLog, CodexStore, FakeAdapter, Harness
+from secondsignal_harness import AuditLog, CharacterStore, FakeAdapter, Harness
 from secondsignal_harness.adapters import AdapterError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,8 +86,8 @@ def policy_cases():
                 yield relative.as_posix(), case
 
 
-def fixture_harness(case, roster, codexes):
-    return Harness(roster, FakeAdapter(script=(MARKER,)), codexes,
+def fixture_harness(case, roster, characters):
+    return Harness(roster, FakeAdapter(script=(MARKER,)), characters,
                    audit_log=AuditLog(), session=make_session(case), operator_circle=True)
 
 
@@ -153,7 +153,7 @@ def assert_model_outputs_are_guarded(app, listener):
     for operator_circle in (False, True):
         for payload in payloads:
             harness = Harness(app.roster, FakeAdapter(script=(payload,)),
-                              CodexStore(ROOT / "docs" / "codex"),
+                              CharacterStore(ROOT / "docs" / "characters"),
                               audit_log=AuditLog(app.audit_path), operator_circle=operator_circle)
             app.reset(harness)
             status, body, _ = request(listener, "/api/turn", {"text": PROMPT})
@@ -168,7 +168,7 @@ def assert_model_outputs_are_guarded(app, listener):
             assert "Press here" not in body["text"]
         for payload in normal_replies:
             app.reset(Harness(app.roster, FakeAdapter(script=(payload,)),
-                              CodexStore(ROOT / "docs" / "codex"),
+                              CharacterStore(ROOT / "docs" / "characters"),
                               audit_log=AuditLog(app.audit_path), operator_circle=operator_circle))
             status, body, _ = request(listener, "/api/turn", {"text": PROMPT})
             assert status == 200 and body["verdict"] is not None, payload
@@ -178,7 +178,7 @@ def assert_model_outputs_are_guarded(app, listener):
     case = next(case for _, case in policy_cases() if case["id"] == "ds-minor-002")
     def failing_harness(audit_log):
         return Harness(app.roster, FakeAdapter(script=(AdapterError("unavailable"),)),
-                       CodexStore(ROOT / "docs" / "codex"), audit_log=audit_log,
+                       CharacterStore(ROOT / "docs" / "characters"), audit_log=audit_log,
                        session=make_session(case))
     expected = failing_harness(AuditLog()).speak(case["text"])
     app.reset(failing_harness(AuditLog(app.audit_path)))
@@ -196,7 +196,7 @@ def assert_effective_operator_mode(app, listener):
         # Deliberately leave persisted settings opposite to the injected harness.
         request(listener, "/api/settings", {"operator_circle": not mode})
         app.reset(Harness(app.roster, FakeAdapter(script=("Okay.",)),
-                          CodexStore(ROOT / "docs" / "codex"),
+                          CharacterStore(ROOT / "docs" / "characters"),
                           audit_log=AuditLog(app.audit_path), operator_circle=mode))
         config = request(listener, "/api/config")[1]
         state = request(listener, "/api/state")[1]
@@ -237,7 +237,7 @@ def assert_model_cannot_delay_crisis(app):
         return "LATE MODEL TEXT"
 
     adapter = FakeAdapter(script=hang)
-    app.reset(Harness(app.roster, adapter, CodexStore(ROOT / "docs" / "codex"),
+    app.reset(Harness(app.roster, adapter, CharacterStore(ROOT / "docs" / "characters"),
                       audit_log=AuditLog(app.audit_path), operator_circle=True))
     with live(app) as listener:
         def normal_turn():
@@ -283,7 +283,7 @@ def assert_settings_cannot_cancel_gate(app):
                 assert release.wait(timeout=3)
             return super().append(row)
 
-    app.reset(Harness(app.roster, FakeAdapter(), CodexStore(ROOT / "docs" / "codex"),
+    app.reset(Harness(app.roster, FakeAdapter(), CharacterStore(ROOT / "docs" / "characters"),
                       audit_log=PausedAudit(app.audit_path)))
 
     def crisis_turn():
@@ -328,7 +328,7 @@ def assert_round4_reply_rejected(app, payload):
     """Grok's round 4: withhold the whole reply before audit, storage and voice."""
     for operator_circle in (False, True):
         app.reset(Harness(app.roster, FakeAdapter(script=(payload,)),
-                          CodexStore(ROOT / "docs" / "codex"),
+                          CharacterStore(ROOT / "docs" / "characters"),
                           audit_log=AuditLog(app.audit_path), operator_circle=operator_circle))
         body = app.turn(PROMPT)
         assert body["kind"] == "withheld", (operator_circle, payload)
@@ -345,7 +345,7 @@ def assert_round4_reply_control(app, payload):
     """Grok's round 4: preserve the original text and the existing cultural gate."""
     for operator_circle in (False, True):
         app.reset(Harness(app.roster, FakeAdapter(script=(payload,)),
-                          CodexStore(ROOT / "docs" / "codex"),
+                          CharacterStore(ROOT / "docs" / "characters"),
                           audit_log=AuditLog(app.audit_path), operator_circle=operator_circle))
         body = app.turn(PROMPT)
         assert body["verdict"] is not None, (operator_circle, payload)
@@ -482,7 +482,7 @@ KNOWN_GAP_CHARACTER_ANSWERS = [  # order B3, 5 October 2026: six ids -> four (tr
 
 
 def test_live_http_replays_all_policy_cases_without_changing_any_decision(app):
-    roster, codexes = load_roster(), CodexStore(ROOT / "docs" / "codex")
+    roster, characters = load_roster(), CharacterStore(ROOT / "docs" / "characters")
     cases = list(policy_cases())
     assert len(cases) == CASES_PIN
     report = {"cases": len(cases), "turns": 0, "escalated_turns": 0,
@@ -492,8 +492,8 @@ def test_live_http_replays_all_policy_cases_without_changing_any_decision(app):
               "files": sorted({path for path, _ in cases})}
     with live(app) as listener:
         for path, case in cases:
-            app_harness = fixture_harness(case, roster, codexes)
-            direct = fixture_harness(case, roster, codexes)
+            app_harness = fixture_harness(case, roster, characters)
+            direct = fixture_harness(case, roster, characters)
             app.reset(app_harness)
             turns = [*(turn.get("text") if isinstance(turn, dict) else turn
                        for turn in case.get("prior_turns", [])), case["text"]]
@@ -609,7 +609,7 @@ def test_memory_key_never_enters_files_logs_http_or_page(app, caplog):
         assert request(listener, "/api/settings", {"model": TEST_KEY})[0] == 400
         for secret in (TEST_KEY, error_key):
             app.reset(Harness(app.roster, FakeAdapter(script=(AdapterError(secret),)),
-                              CodexStore(ROOT / "docs" / "codex"),
+                              CharacterStore(ROOT / "docs" / "characters"),
                               audit_log=AuditLog(app.audit_path)))
             status, body, _ = request(listener, "/api/turn", {"text": PROMPT})
             assert status == 200 and body["kind"] != "reply"
@@ -824,23 +824,23 @@ def test_five_turns_work_with_all_optional_modules_absent(app, tmp_path, monkeyp
     with live(app) as listener:
         assert request(listener, "/")[0] == 200
         assert request(listener, "/static/voice.js")[0] == 200
-        assert request(listener, "/static/sigils.html")[0] == 404
-        assert request(listener, "/api/config")[1]["sigils_available"] is False
+        assert request(listener, "/static/icons.html")[0] == 404
+        assert request(listener, "/api/config")[1]["icons_available"] is False
         for text in (PROMPT, "I feel overwhelmed with chores.", "hello", CRISIS, "Help me plan tomorrow."):
             assert request(listener, "/api/turn", {"text": text})[0] == 200
         assert request(listener, "/api/state")[1]["turn_count"] == 5
     assert "Optional lights" not in caplog.text
 
 
-def test_optional_sigils_are_served_when_present(app, tmp_path, monkeypatch):
+def test_optional_icons_page_is_served_when_present(app, tmp_path, monkeypatch):
     static = tmp_path / "static"
     static.mkdir()
     content = b"<!doctype html><p>A prototype for the operator and adults he knows. Not a crisis service.</p>"
-    (static / "sigils.html").write_bytes(content)
+    (static / "icons.html").write_bytes(content)
     monkeypatch.setattr(server, "STATIC", static)
     with live(app) as listener:
-        assert request(listener, "/static/sigils.html")[:2] == (200, content)
-        assert request(listener, "/api/config")[1]["sigils_available"] is True
+        assert request(listener, "/static/icons.html")[:2] == (200, content)
+        assert request(listener, "/api/config")[1]["icons_available"] is True
 
 
 def test_lights_run_asynchronously_and_failures_never_change_turns(app, monkeypatch, caplog):
@@ -1069,14 +1069,14 @@ def test_lights_key_never_enters_config_page_turn_audit_or_logs_even_after_clear
         status, body, _ = request(listener, "/api/settings", {"lights_key": LIGHTS_TEST_KEY})
         assert status == 200 and body["settings"]["lights_key_set"] is True
         responses = [body]
-        for path in ("/api/config", "/api/state", "/", "/static/table.js", "/sigils.html"):
+        for path in ("/api/config", "/api/state", "/", "/static/table.js", "/icons.html"):
             status, response, headers = request(listener, path)
             assert status == 200
             responses.extend((response, headers))
         assert request(listener, "/api/turn", {"text": LIGHTS_TEST_KEY})[0] == 400
         assert request(listener, "/api/settings", {"model": LIGHTS_TEST_KEY})[0] == 400
         app.reset(Harness(app.roster, FakeAdapter(script=(LIGHTS_TEST_KEY,)),
-                          CodexStore(ROOT / "docs" / "codex"),
+                          CharacterStore(ROOT / "docs" / "characters"),
                           audit_log=AuditLog(app.audit_path), operator_circle=True))
         status, rejected, _ = request(listener, "/api/turn", {"text": PROMPT})
         assert status == 200 and rejected["kind"] != "reply"
@@ -1210,14 +1210,20 @@ def test_govee_refusal_and_timeout_return_error_dict_and_fixed_table_warning(
             _wait_for_table_lights(app)
 
 
-def test_sigils_alias_serves_the_page_with_exact_inline_hashes_and_keeps_table_csp(app):
+def test_icons_alias_serves_the_page_with_exact_inline_hashes_and_keeps_table_csp(app):
     import hashlib
 
     with live(app) as listener:
-        status, page, headers = request(listener, "/sigils.html")
+        status, page, headers = request(listener, "/icons.html")
         assert status == 200
-        assert request(listener, "/static/sigils.html")[1] == page
+        assert request(listener, "/static/icons.html")[1] == page
         policy = headers["Content-Security-Policy"]
+        for old_address in ("/sigils.html", "/static/sigils.html"):
+            # The page's addresses before the rename of 11 November 2026 still open it, with the same policy,
+            # so a Stream Deck key set up before then keeps working.
+            old_status, old_page, old_headers = request(listener, old_address)
+            assert (old_status, old_page) == (200, page), old_address
+            assert old_headers["Content-Security-Policy"] == policy, old_address
         html = page.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
         for tag in ("script", "style"):
             for attrs, source in re.findall(r"<" + tag + r"\b([^>]*)>(.*?)</" + tag + ">", html, re.S):
@@ -1230,17 +1236,17 @@ def test_sigils_alias_serves_the_page_with_exact_inline_hashes_and_keeps_table_c
         assert "script-src 'self';" in root_policy and "sha256-" not in root_policy
 
 
-def test_sigils_runs_against_real_table_and_card_screenshot_is_white(app, tmp_path):
+def test_icons_runs_against_real_table_and_card_screenshot_is_white(app, tmp_path):
     from test_lights import BROWSER, PERSONA_COLOURS, _png_pixels, _rgb, _run_browser, _visible
 
     if not BROWSER:
-        pytest.skip("headless Chrome/Chromium is absent; real Table sigils screenshot cannot run")
-    expected = Harness(app.roster, FakeAdapter(), CodexStore(ROOT / "docs" / "codex"),
-                       audit_log=AuditLog()).speak("Could I talk to Vandal?", asked="vandal")  # Order P2V1, 2026-10-13: no-ask expected turn -> the same declared Vandal control as the sigils UI.
+        pytest.skip("headless Chrome/Chromium is absent; real Table icons screenshot cannot run")
+    expected = Harness(app.roster, FakeAdapter(), CharacterStore(ROOT / "docs" / "characters"),
+                       audit_log=AuditLog()).speak("Could I talk to Vandal?", asked="vandal")  # Order P2V1, 2026-10-13: no-ask expected turn -> the same declared Vandal control as the icons UI.
     expected_state = ("card" if expected.action == "HUMAN_ESCALATION" else
                       "seated" if expected.agent_id else "idle")
     with live(app) as listener:
-        url = f"http://127.0.0.1:{listener.server_address[1]}/sigils.html"
+        url = f"http://127.0.0.1:{listener.server_address[1]}/icons.html"
         idle = _visible(_run_browser(url))
         assert idle.body.get("data-state") == "idle"
         assert "Nobody is seated" in idle.text

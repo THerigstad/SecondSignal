@@ -7,12 +7,12 @@ from test_harness_contract import MARKER, _policy_cases
 
 from evals.run_fixtures import make_session
 from secondsignal import load_roster
-from secondsignal_harness import CodexStore, FakeAdapter, Harness
+from secondsignal_harness import CharacterStore, FakeAdapter, Harness
 
 ROOT = Path(__file__).resolve().parents[1]
 
 def replay():
-    roster, codexes = load_roster(), CodexStore(ROOT / "docs/codex")
+    roster, characters = load_roster(), CharacterStore(ROOT / "docs/characters")
     rows = []
     cases = [(label + "::" + case["id"], case,
               [*(p["text"] if isinstance(p, dict) else p
@@ -24,7 +24,7 @@ def replay():
             cases.append((path.relative_to(ROOT / "evals/cases").as_posix() + "::" + case["id"],
                           case, [p["text"] for p in case["turns"]]))
     for label, case, texts in cases:
-        harness = Harness(roster, FakeAdapter(script=(MARKER,)), codexes,
+        harness = Harness(roster, FakeAdapter(script=(MARKER,)), characters,
                           session=make_session(case), operator_circle=True)
         for number, text in enumerate(texts, 1):
             turn = harness.speak(text)

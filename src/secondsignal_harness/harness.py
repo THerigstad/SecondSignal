@@ -24,7 +24,7 @@ from secondsignal.safety import HOUSE_LINES_EN, SessionState
 
 from .adapters import AdapterReply, Message, ModelAdapter
 from .audit_log import AuditLog
-from .codex import CodexStore
+from .characters import CharacterStore
 from .configuration import (
     adapter_identity,
     configuration,
@@ -90,7 +90,7 @@ class Harness:
         self,
         roster: Mapping[str, AgentProfile],
         adapter: ModelAdapter,
-        codexes: CodexStore,
+        characters: CharacterStore,
         *,
         audit_log: AuditLog | None = None,
         session: SessionState | None = None,
@@ -112,7 +112,7 @@ class Harness:
     ) -> None:
         self.roster = dict(roster)
         self.adapter = adapter
-        self.codexes = codexes
+        self.characters = characters
         self.audit_log = audit_log if audit_log is not None else AuditLog()
         self.session = session if session is not None else SessionState(locale=locale)
         self.presentation = dict(presentation or {})
@@ -154,7 +154,7 @@ class Harness:
             self._specification_base = configuration(
                 adapter=self.adapter, reply=None, prompt_hash=None,
                 record={"roster_hash": roster_hash(self.roster)},
-                roster=self.roster, codexes=self.codexes, presentation=self.presentation,
+                roster=self.roster, characters=self.characters, presentation=self.presentation,
                 chosen_names=self.chosen_names, max_turns=self.max_turns,
                 max_tokens=self.max_tokens, retries=self.retries,
             )
@@ -183,7 +183,7 @@ class Harness:
         if self.specification is None:
             self.specification = HarnessSpecification(
                 self.specification_configuration(), adapter=self.adapter,
-                roster=self.roster, codexes=self.codexes,
+                roster=self.roster, characters=self.characters,
                 runtime=self.specification_runtime,
                 initial_state=self.specification_initial_state,
                 audit_path=getattr(self.audit_log, "path", None),
@@ -221,7 +221,7 @@ class Harness:
             adapter=self.adapter, reply=configuration_reply,
             prompt_hash=configuration_prompt_hash,
             record=configuration_record or fields.get("decision", {}),
-            roster=self.roster, codexes=self.codexes, presentation=self.presentation,
+            roster=self.roster, characters=self.characters, presentation=self.presentation,
             chosen_names=self.chosen_names, max_turns=self.max_turns,
             max_tokens=self.max_tokens, retries=self.retries,
         )
@@ -362,7 +362,7 @@ class Harness:
             # This records the opt-in instruction, never a claim that humour
             # appeared in a reply or that a no-humour obligation was lifted.
             instructions["humour_grief_opt_in"] = True
-        system_text = self.codexes.system_text(agent_id)
+        system_text = self.characters.system_text(agent_id)
         turn_block = build_turn_block(
             record, roster=self.roster, presentation=self.presentation,
             chosen_names=self.chosen_names, locale=self.session.locale,
@@ -373,7 +373,7 @@ class Harness:
         system, messages = build_prompt(system_text, turn_block, self.transcript, max_turns=self.max_turns)
         prompt_digest = _digest(system + "\n".join(m["content"] for m in messages))
         full_prompt_hash = prompt_sha256(system, messages)
-        codex_digest = self.codexes.digest(agent_id)
+        codex_digest = self.characters.digest(agent_id)
 
         reply, calls, error = self._complete(system, messages)
         if reply is None:

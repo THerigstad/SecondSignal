@@ -1,4 +1,4 @@
-"""The room lights (build order 6): lights.py, sigil_colors.json, sigils.html, LIGHTS.md.
+"""The room lights (build order 6): lights.py, icon_colors.json, icons.html, LIGHTS.md.
 
 Section 6 of the order, written down:
 
@@ -8,7 +8,7 @@ Section 6 of the order, written down:
    key travels only in the Govee-API-Key header and appears in no log line and
    no return value, and a timeout comes back as an error dict within 3 seconds;
 4. "card" never yields a character colour;
-5. sigils.html against a stub server: the seated plate, the card words, the ask
+5. icons.html against a stub server: the seated plate, the card words, the ask
    buttons post "Could I talk to NAME?", ?ask=vandal works, and screenshots at
    phone width (390 px).
 
@@ -48,8 +48,8 @@ from secondsignal.profiles import DEFAULT_PROFILE_DIR, load_roster
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "apps" / "talking_table"
-PAGE = APP / "static" / "sigils.html"
-COLOURS = APP / "sigil_colors.json"
+PAGE = APP / "static" / "icons.html"
+COLOURS = APP / "icon_colors.json"
 LIGHTS_MD = APP / "LIGHTS.md"
 KEY = "test-key-7f3a9c-not-a-real-key-0b12"
 CARD_WORDS = "The crisis card is on the main screen."
@@ -488,9 +488,9 @@ def test_the_lights_follow_the_policy_through_the_real_harness(tmp_path: Path, n
     from secondsignal_harness import Harness
     from secondsignal_harness.adapters import FakeAdapter
     from secondsignal_harness.audit_log import AuditLog
-    from secondsignal_harness.codex import CodexStore
+    from secondsignal_harness.characters import CharacterStore
 
-    harness = Harness(ROSTER, FakeAdapter(name="fake", model_id="fake-1"), CodexStore(None),
+    harness = Harness(ROSTER, FakeAdapter(name="fake", model_id="fake-1"), CharacterStore(None),
                       audit_log=AuditLog(tmp_path / "audit.jsonl"))
     for pid in lights.PERSONA_IDS:
         turn = harness.speak(f"Could I talk to {ROSTER[pid].display_name}?")
@@ -579,8 +579,8 @@ def test_the_page_carries_the_repository_names_colours_and_notice() -> None:
         assert [tuple(x) for x in entry["plate"]] == [tuple(x) for x in profile.plate]
         for setting in ("as_written", "women", "men", "neither"):
             assert tuple(entry["names"][setting]) == tuple(profile.name_for(setting))
-    assert _page_json("sigil-colors") == {k: v["colour"].upper() for k, v in RAW.items()}, (
-        "sigils.html is out of step with sigil_colors.json: run python apps/talking_table/lights.py --sync-page")
+    assert _page_json("icon-colors") == {k: v["colour"].upper() for k, v in RAW.items()}, (
+        "icons.html is out of step with icon_colors.json: run python apps/talking_table/lights.py --sync-page")
     demo = (ROOT / "demo" / "index.html").read_text(encoding="utf-8")
     mark = (ROOT / "docs" / "assets" / "secondsignal-mark.svg").read_text(encoding="utf-8")
     for path_d in ("M 23 82 V 24.5 Q 23 21 26.5 21 H 73.5 Q 77 21 77 24.5 V 82",
@@ -593,11 +593,11 @@ def test_the_page_carries_the_repository_names_colours_and_notice() -> None:
         assert page_rule.group(1) == demo_rule.group(1), selector
 
 
-def test_sigils_page_helper_carries_the_current_colours(tmp_path: Path) -> None:
+def test_icons_page_helper_carries_the_current_colours(tmp_path: Path) -> None:
     custom = dict(RAW, vandal=dict(RAW["vandal"], colour="#123456"))
     path = tmp_path / "c.json"
     path.write_text(json.dumps(custom), encoding="utf-8")
-    assert '"vandal": "#123456"' in lights.sigils_page(path)
+    assert '"vandal": "#123456"' in lights.icons_page(path)
 
 
 def test_lights_md_has_three_key_lines_and_the_seven_ask_addresses() -> None:
@@ -607,14 +607,14 @@ def test_lights_md_has_three_key_lines_and_the_seven_ask_addresses() -> None:
     assert "Apply for API Key" in steps[0]
     assert NOTICE in text
     for pid in ROSTER:
-        assert f"sigils.html?ask={pid}" in text
+        assert f"icons.html?ask={pid}" in text
     assert "Settings" in steps[2] and "Lights key" in steps[2] and "remember" in steps[2].lower()
     assert "GOVEE_API_KEY" not in text and ".secondsignal/govee.json" not in text
     assert "GET request in background" in text and "OFF" in text
 
 
 class StubTable:
-    """A tiny Talking Table: serves sigils.html, answers /api/state, takes /api/turn.
+    """A tiny Talking Table: serves icons.html, answers /api/state, takes /api/turn.
 
     Its "policy" is a fixed answer: whatever is asked for, it seats ``seats``,
     so a page that showed the asked-for name instead of the seated one fails.
@@ -639,7 +639,7 @@ class StubTable:
                 self.wfile.write(body)
 
             def do_GET(self) -> None:
-                if self.path.split("?")[0] == "/sigils.html":
+                if self.path.split("?")[0] == "/icons.html":
                     return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
                 if self.path == "/api/state":
                     return self._send(200, json.dumps(stub.state).encode(), "application/json")
@@ -656,7 +656,7 @@ class StubTable:
 
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.server.daemon_threads = True
-        self.url = f"http://127.0.0.1:{self.server.server_address[1]}/sigils.html"
+        self.url = f"http://127.0.0.1:{self.server.server_address[1]}/icons.html"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def close(self) -> None:
@@ -850,7 +850,7 @@ def _page_run_static_half() -> None:
     try:
         with urllib.request.urlopen(stub.url, timeout=5) as response:
             served = response.read().decode("utf-8")
-        with urllib.request.urlopen(stub.url.replace("/sigils.html", "/api/state"), timeout=5) as response:
+        with urllib.request.urlopen(stub.url.replace("/icons.html", "/api/state"), timeout=5) as response:
             assert json.loads(response.read())["seated"] == "vandal"
     finally:
         stub.close()
@@ -859,7 +859,7 @@ def _page_run_static_half() -> None:
     assert "JSON.stringify({text})" in served and "method:'POST'" in served
 
 
-def test_sigils_page_against_a_stub_server_shows_plate_card_and_idle(tmp_path: Path) -> None:
+def test_icons_page_against_a_stub_server_shows_plate_card_and_idle(tmp_path: Path) -> None:
     _page_run_static_half()
     if not BROWSER:
         pytest.skip("headless Chrome/Chromium/Edge is absent; screenshot browser check cannot run")
@@ -868,7 +868,7 @@ def test_sigils_page_against_a_stub_server_shows_plate_card_and_idle(tmp_path: P
         stub = StubTable(SCENES[name])
         try:
             html = _run_browser(stub.url)
-            shot = tmp_path / f"sigils-390-{name}.png"
+            shot = tmp_path / f"icons-390-{name}.png"
             _run_browser(stub.url, screenshot=shot)
             return name, html, shot
         finally:
@@ -892,7 +892,7 @@ def test_sigils_page_against_a_stub_server_shows_plate_card_and_idle(tmp_path: P
         _keep(shot)
 
 
-def test_sigils_ask_buttons_post_the_sentence_and_the_page_shows_the_policys_seat(tmp_path: Path) -> None:
+def test_icons_ask_buttons_post_the_sentence_and_the_page_shows_the_policys_seat(tmp_path: Path) -> None:
     _page_run_static_half()
     if not BROWSER:
         pytest.skip("headless Chrome/Chromium/Edge is absent; screenshot browser check cannot run")
@@ -919,7 +919,7 @@ def test_sigils_ask_buttons_post_the_sentence_and_the_page_shows_the_policys_sea
 
     stub = StubTable(SCENES["idle"], seats="vandal")
     try:
-        shot = tmp_path / "sigils-390-ask-vandal.png"
+        shot = tmp_path / "icons-390-ask-vandal.png"
         _run_browser(f"{stub.url}?ask=vandal", screenshot=shot)
         assert [t["body"] for t in stub.turns] == [{"text": "Could I talk to Vandal?"}]
     finally:

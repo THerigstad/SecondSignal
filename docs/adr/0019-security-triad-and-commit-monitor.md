@@ -2,7 +2,7 @@
 
 - **Status:** Proposed — none; drafted by an external reviewer (Grok, 2026-09-03), accepted in principle by the operator on 2026-09-07, amended on 2026-09-08 and again on 2026-09-10 after review round 2 (nine families); under the standing rule it stays Proposed until a further round has read the amended text, and the flip is the operator's act
 - **Date:** 2026-09-03; amended 2026-09-08 and 2026-09-10
-- **Evidence:** the reviewer's white-box thread of 2026-09-03 (`evals/results/external-review/round1-2026-09-02/`); the Security Division document of 2026-09-07 (`docs/notes/security-division-2026-09-08.md`, v1.1); review round 1 on that document (five model families, 2026-09-07 to 08), whose findings are carried in that document's v1.1 change log and in the codex change logs under `docs/codex/`
+- **Evidence:** the reviewer's white-box thread of 2026-09-03 (`evals/results/external-review/round1-2026-09-02/`); the Security Division document of 2026-09-07 (`docs/notes/security-division-2026-09-08.md`, v1.1); review round 1 on that document (five model families, 2026-09-07 to 08), whose findings are carried in that document's v1.1 change log and in the character file change logs under `docs/characters/`
 - **Supersedes in part:** the J.R. row of `docs/research/research-to-architecture-2026-08.md` §5.2
 - **Does not supersede:** ADR-0014 (the audit function is a harness, not a persona)
 - **Amended by:** ADR-0022 (intake and provenance) and ADR-0023 (the ledger and the interlock), which carry the full contracts this record only names

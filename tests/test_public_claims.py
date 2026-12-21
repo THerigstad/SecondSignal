@@ -232,6 +232,19 @@ def test_the_status_table_case_counts_are_the_case_tree() -> None:
     assert stated == derived, f"README's Status table says {stated}; the tree says {derived} (inventoried, external, gaps, dissents, deferred)"
 
 
+# --- the failures ledger's size is the ledger's own headings ----------------------------------------
+
+
+def test_the_readme_ledger_count_is_the_ledgers_own_entries() -> None:
+    """The README said thirty entries while the ledger held thirty-five (found
+    11 November 2026). Count the ledger's own headings, one per entry."""
+    ledger = (ROOT / "docs" / "confessions.md").read_text(encoding="utf-8")
+    entries = len(re.findall(r"^### C-\d+\b", ledger, re.M))
+    match = re.search(r"\(docs/confessions\.md\), (\d+) entries", README)
+    assert match, "README no longer states the ledger's size in its usual words"
+    assert int(match.group(1)) == entries, f"README says {match.group(1)} entries; the ledger has {entries}"
+
+
 # --- the README's sample decision is the actual output, byte for byte ------------------------------
 
 

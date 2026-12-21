@@ -7,10 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <title>SecondSignal · Who is seated</title>
 <!--
-  sigils.html: the phone page of the room lights. A prototype for the operator
+  icons.html: the phone page of the room lights. A prototype for the operator
   and adults the operator knows; not a crisis service. It asks GET /api/state every
   second (two for a legacy Table) and shows whoever the policy seated. Its ask buttons send an ordinary
-  message to POST /api/turn; the policy decides. sigils.html?ask=vandal (or any
+  message to POST /api/turn; the policy decides. icons.html?ask=vandal (or any
   id) presses that button once. Plain JavaScript, no build step, nothing
   fetched from anywhere but the Talking Table that serves it.
 -->
@@ -94,12 +94,12 @@ body[data-state=card]{background:#FFFFFF}body[data-state=card] #notice{border-bo
 {"id":"vandal","name":"Vandal","plate":[["Vandal","she"],["Vandal","he"]],"names":{"as_written":["Vandal","he"],"women":["Vandal","she"],"men":["Vandal","he"],"neither":["Vandal","they"]}},
 {"id":"willow","name":"Willow","plate":[["Willow","she"],["Will","he"]],"names":{"as_written":["Willow","she"],"women":["Willow","she"],"men":["Will","he"],"neither":["Willow","they"]}}]
 </script>
-<script type="application/json" id="sigil-colors">{"card": "#FFFFFF", "cody": "#2A9D9A", "ellis": "#E0B020", "idle": "#FFA050", "nikki": "#D6408C", "rowan": "#3F9A4A", "seren": "#3A62D9", "vandal": "#E8741E", "willow": "#8E6CC8"}</script>
+<script type="application/json" id="icon-colors">{"card": "#FFFFFF", "cody": "#2A9D9A", "ellis": "#E0B020", "idle": "#FFA050", "nikki": "#D6408C", "rowan": "#3F9A4A", "seren": "#3A62D9", "vandal": "#E8741E", "willow": "#8E6CC8"}</script>
 <script src="/static/table.js"></script>
 <script>
 'use strict';
 const ROSTER=JSON.parse(document.getElementById('roster').textContent);
-const COLOURS=JSON.parse(document.getElementById('sigil-colors').textContent||'{}');
+const COLOURS=JSON.parse(document.getElementById('icon-colors').textContent||'{}');
 const BY_ID=new Map(ROSTER.map(p=>[p.id,p]));
 const SETTINGS=['as_written','women','men','neither'];
 const POLL_MS=2000;
@@ -283,7 +283,7 @@ $('phone-decision-enabled').addEventListener('change',renderDecision);
 $('phone-resources-open').addEventListener('click',openResources);
 $('phone-resources-close').addEventListener('click',()=>{$('phone-resources').close();$('phone-resources').hidden=true;$('phone-resources-open').focus();});
 $('phone-resources').addEventListener('close',()=>{$('phone-resources').hidden=true;});
-// sigils.html?ask=vandal presses the Vandal button once, for a Stream Deck key or a desktop shortcut.
+// icons.html?ask=vandal presses the Vandal button once, for a Stream Deck key or a desktop shortcut.
 const wanted=new URLSearchParams(location.search).get('ask');
 if(wanted&&BY_ID.has(wanted.toLowerCase())){
   history.replaceState(null,'',location.pathname);

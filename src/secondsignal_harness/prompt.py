@@ -1,6 +1,6 @@
-"""The prompt: the codex verbatim, then the house's block for this turn (ADR-0029 (Proposed), rule 3).
+"""The prompt: the character file verbatim, then the house's block for this turn (ADR-0029 (Proposed), rule 3).
 
-Everything the model is told is either a codex the operator wrote or a line
+Everything the model is told is either a character file the operator wrote or a line
 generated here from the decision record by a fixed rule. The generated block
 is deterministic; ``tests/test_harness_prompt.py`` pins it for one fixture so
 any change to what the model is told is a visible diff.

@@ -321,7 +321,7 @@ page and the README had not been updated for it until now. The 8 September
 push adds the decision register check (`tests/test_adr_index.py`), the
 profile guard against handoffs to security characters
 (`tests/test_no_security_handoffs.py`) and the house-block identity check
-(`tests/test_codex_house_block.py`); no fixture was added or re-dispositioned,
+(`tests/test_character_house_block.py`); no fixture was added or re-dispositioned,
 and one dispute note (the D3 acceptance fixture) now says the operator ruled
 for the reviewer's outcome and the code change is scheduled.
 
@@ -360,12 +360,12 @@ and from nothing else.
 <!-- Order P3, 2026-10-10, landed 2026-10-11: 3,765 -> 3,791 tests --> <!-- Follow-on to order P2V1, 13 October 2026: tests 3,824 -> 3,846, expected failures 179 -> 185, gaps 164 -> 168, dissents 15 -> 17, cases 671 -> 682, external fixtures 289 -> 300. --> **Numbers, current.** 4,206 tests: 67 expected failures (50 documented gaps, 17
 recorded dissents), the rest pass. 693 labeled cases in the manifest, 300 of
 them external reviewer fixtures kept verbatim; 71 deferred fixtures stored and
-not run. This paragraph, the README's tests badge, its Quickstart line and its
-Status table are written by `evals/refresh_public_numbers.py` from pytest's
-collection, the case manifest and the case tree, and
-`tests/test_public_numbers.py` fails when any of them differs from those
-sources. The dated Numbers paragraphs on this page are history and keep the
-numbers that were true on their dates.
+not run; 35 entries in the failures ledger. This paragraph, the README's tests
+badge, its Quickstart line, its Status table and its failures-ledger line are
+written by `evals/refresh_public_numbers.py` from pytest's collection, the case
+manifest, the case tree and the ledger, and `tests/test_public_numbers.py` fails
+when any of them differs from those sources. The dated Numbers paragraphs on
+this page are history and keep the numbers that were true on their dates.
 
 **The sentences that leave the repository.** The six places on the operator's
 LinkedIn profile that state these numbers are rendered from the same snapshot by

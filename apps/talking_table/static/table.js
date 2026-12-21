@@ -530,7 +530,7 @@
     $("connection").textContent = config.local ? "On this computer" : "Paired on Wi-Fi";
     $("storage").textContent = config.storage;
     $("settings-storage").textContent = config.storage;
-    $("sigils-link").hidden = !config.sigils_available;
+    $("icons-link").hidden = !config.icons_available;
     const remote = !config.local;
     for (const id of ["model-settings", "voice-settings", "lights-settings", "circle-settings", "network-settings", "presentation-settings"]) $(id).disabled = remote;
     $("save-settings").hidden = remote;

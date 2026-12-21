@@ -7,8 +7,8 @@ from pathlib import Path
 from secondsignal.profiles import DEFAULT_PROFILE_DIR, load_roster
 from secondsignal.router import route
 from secondsignal.safety import SessionState
-from secondsignal_harness import CodexStore, build_prompt, build_turn_block
-from secondsignal_harness.codex import (
+from secondsignal_harness import CharacterStore, build_prompt, build_turn_block
+from secondsignal_harness.characters import (
     CHANGE_LOG_HEADING,
     MACHINE_BLOCK_HEADING,
     PART_A_HEADING,
@@ -17,7 +17,7 @@ from secondsignal_harness.codex import (
 from secondsignal_harness.lines import HARNESS_LINES_EN
 
 ROOT = Path(__file__).resolve().parents[1]
-CODEX_DIR = ROOT / "docs" / "codex"
+CHARACTER_DIR = ROOT / "docs" / "characters"
 GOLDEN = ROOT / "tests" / "data" / "harness" / "turn_block_grief_willow_us.txt"
 FAMILY = ("nikki", "cody", "vandal", "seren", "rowan", "ellis", "willow")
 
@@ -28,7 +28,7 @@ def _grief_decision(roster):
 
 
 def test_the_system_text_is_part_a_then_part_b_and_nothing_after():
-    store = CodexStore(CODEX_DIR)
+    store = CharacterStore(CHARACTER_DIR)
     for agent_id in FAMILY:
         text = store.system_text(agent_id)
         assert text.startswith(PART_A_HEADING), agent_id
@@ -40,16 +40,16 @@ def test_the_system_text_is_part_a_then_part_b_and_nothing_after():
         assert text.endswith(store.part_b(agent_id))
 
 
-def test_part_a_is_the_house_block_word_for_word_in_every_family_codex():
-    store = CodexStore(CODEX_DIR)
-    house = (CODEX_DIR / "house-block.md").read_text(encoding="utf-8")
+def test_part_a_is_the_house_block_word_for_word_in_every_family_character_file():
+    store = CharacterStore(CHARACTER_DIR)
+    house = (CHARACTER_DIR / "house-block.md").read_text(encoding="utf-8")
     start = house.index(PART_A_HEADING)
     end = house.index(CHANGE_LOG_HEADING)
     canonical = house[start:end].rstrip()
     while canonical.endswith("---"):
         canonical = canonical[:-3].rstrip()
-    # The rider (the Security Division addendum) is carried only by the three security codexes.
-    rider = canonical.index("**Security Division addendum**")
+    # The rider (the narrator addendum) is carried only by the three narrators' character files.
+    rider = canonical.index("**Narrator addendum**")
     canonical = canonical[:rider].rstrip()
     for agent_id in FAMILY:
         assert store.part_a(agent_id).rstrip() == canonical, agent_id

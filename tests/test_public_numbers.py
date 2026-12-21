@@ -8,8 +8,10 @@ green suite and was found a day and a half later by an external cross-check.
 numbers are no longer typed anywhere. ``evals/refresh_public_numbers.py``
 derives them from pytest's collection, the case manifest and the case tree,
 writes them to ``evals/public-numbers.json``, and writes that snapshot onto the
-README's badge, Quickstart line and Status table and onto the evaluation
-page's current-numbers paragraph.
+README's badge, Quickstart line, Status table and failures-ledger line and onto
+the evaluation page's current-numbers paragraph. (The ledger's count joined on
+12 November 2026, after the README had said thirty entries while the ledger
+held thirty-five.)
 
 Three things are held here:
 

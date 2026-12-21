@@ -552,6 +552,18 @@ rewritten.
   to the operator's PC; written by the project manager. The commit:
   1. "Push M, landing 25: J.R. stands for Judicial Review".
 
+- **2026-12-21**, release 0.4.0: plain names, the narrators in plain words
+  and a clearer front page, one commit pushed from the operator's PC to a
+  side branch with git (one double-click), opened as a pull request and
+  merged by squash once every check had passed; authored by the operator.
+  Built by the model Claude Opus 5.5 between 11 and 13 November 2026 in a
+  Claude cloud session linked to the operator's PC; Aya's meaning line
+  written by the model Claude Fable 5.2 on 13 November 2026; finished on
+  2026-12-21 by the model Claude Opus 5.5 in Claude Duet; each as the
+  operator's screen showed it (the operator's account); written by the
+  project manager. The commit:
+  1. "Version 0.4.0: a clearer front page and plain names" (GitHub adds the pull request's number when it merges).
+
 ## What this note does not do
 
 It does not rank the families and it does not count agreements. Where two

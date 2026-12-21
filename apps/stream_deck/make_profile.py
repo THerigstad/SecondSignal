@@ -74,7 +74,7 @@ def _export_filename(name: str) -> str:
 
 def character_data() -> dict[str, dict]:
     """Read names and colours from the unchanged Table and policy resources."""
-    colors = json.loads((ROOT / "apps/talking_table/sigil_colors.json").read_text("utf-8"))
+    colors = json.loads((ROOT / "apps/talking_table/icon_colors.json").read_text("utf-8"))
     result = {}
     for path in sorted((ROOT / "src/secondsignal/profiles").glob("*.json")):
         profile = json.loads(path.read_text("utf-8"))

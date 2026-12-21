@@ -24,7 +24,7 @@ from .adapters import (
     XAIAdapter,
 )
 from .audit_log import AuditLog
-from .codex import CodexStore
+from .characters import CharacterStore
 from .harness import HARNESS_LINES_EN, Harness, Turn
 from .prompt import build_prompt, build_turn_block
 from .view import audit_view
@@ -35,7 +35,7 @@ __all__ = [
     "AdapterReply",
     "AnthropicAdapter",
     "AuditLog",
-    "CodexStore",
+    "CharacterStore",
     "FakeAdapter",
     "GeminiAdapter",
     "HARNESS_LINES_EN",

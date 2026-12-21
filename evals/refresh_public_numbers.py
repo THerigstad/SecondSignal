@@ -1,14 +1,16 @@
 """Write the headline numbers onto the public pages from the sources they claim.
 
-The README's tests badge, its Quickstart line and its Status table, and the
-evaluation page's current-numbers paragraph, all state how many tests the tree
-collects and how many labeled cases, documented gaps, recorded dissents and
-deferred fixtures it holds. Until 0.3.1 each of those copies was typed by hand
+The README's tests badge, its Quickstart line, its Status table and its line on
+the failures ledger, and the evaluation page's current-numbers paragraph, all
+state how many tests the tree collects, how many labeled cases, documented gaps,
+recorded dissents and deferred fixtures it holds, and how many entries the
+failures ledger has. Until 0.3.1 each of those copies was typed by hand
 and a test compared them to the sources afterwards; the badge drifted anyway,
 because it was the one copy the test did not read.
 
 This script removes the typing. It derives the numbers from the tree -- what
-pytest collects, the case manifest's dispositions, the case files themselves --
+pytest collects, the case manifest's dispositions, the case files themselves,
+the failures ledger's entries --
 writes them to ``evals/public-numbers.json``, and writes that snapshot onto
 every surface that states them. A surface is found by its own fixed wording,
 so a page that is reworded stops being found and the script says so instead
@@ -41,6 +43,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_PATH = ROOT / "evals" / "public-numbers.json"
 MANIFEST_PATH = ROOT / "evals" / "case-manifest.json"
+LEDGER_PATH = ROOT / "docs" / "confessions.md"
 CASES_DIR = ROOT / "evals" / "cases"
 
 Numbers = dict[str, int]
@@ -49,7 +52,8 @@ SNAPSHOT_NOTE = (
     "The headline numbers stated on the public pages, derived from the tree by "
     "evals/refresh_public_numbers.py: the test count from pytest's own collection, the "
     "dispositions from evals/case-manifest.json, the case and fixture counts from the "
-    "files under evals/cases/. Regenerate with `python evals/refresh_public_numbers.py "
+    "files under evals/cases/, the ledger's entries from the headings of docs/confessions.md. "
+    "Regenerate with `python evals/refresh_public_numbers.py "
     "--write`. tests/test_public_numbers.py fails when this file, or any page written "
     "from it, no longer matches the tree."
 )
@@ -99,6 +103,12 @@ def case_tree_counts() -> tuple[int, int, int]:
     return policy, external, deferred
 
 
+def ledger_entries() -> int:
+    """How many entries the failures ledger has: one ``### C-NN`` heading each."""
+    text = LEDGER_PATH.read_text(encoding="utf-8")
+    return len(re.findall(r"^### C-\d+\b", text, re.M))
+
+
 def derive() -> Numbers:
     """Every number the public pages state, in the order the pages state them."""
     dispositions = manifest_dispositions()
@@ -117,6 +127,7 @@ def derive() -> Numbers:
         "cases": policy,
         "external_fixtures": external,
         "deferred_fixtures": deferred,
+        "ledger_entries": ledger_entries(),
     }
 
 
@@ -166,16 +177,21 @@ def _status_tests(n: Numbers) -> str:
     return f"{n['tests']:,} tests, no network or API key required"
 
 
+def _ledger(n: Numbers) -> str:
+    return f"(docs/confessions.md), {n['ledger_entries']} entries"
+
+
 def _evaluation_current(n: Numbers) -> str:
     body = (
         f"**Numbers, current.** {n['tests']:,} tests: {n['expected_failures']} expected "
         f"failures ({n['documented_gaps']} documented gaps, {n['recorded_dissents']} recorded "
         f"dissents), the rest pass. {n['cases']} labeled cases in the manifest, "
         f"{n['external_fixtures']} of them external reviewer fixtures kept verbatim; "
-        f"{n['deferred_fixtures']} deferred fixtures stored and not run. This paragraph, the "
-        "README's tests badge, its Quickstart line and its Status table are written by "
-        "`evals/refresh_public_numbers.py` from pytest's collection, the case manifest and "
-        "the case tree, and `tests/test_public_numbers.py` fails when any of them differs "
+        f"{n['deferred_fixtures']} deferred fixtures stored and not run; {n['ledger_entries']} "
+        "entries in the failures ledger. This paragraph, the README's tests badge, its "
+        "Quickstart line, its Status table and its failures-ledger line are written by "
+        "`evals/refresh_public_numbers.py` from pytest's collection, the case manifest, "
+        "the case tree and the ledger, and `tests/test_public_numbers.py` fails when any of them differs "
         "from those sources. The dated Numbers paragraphs on this page are history and keep "
         "the numbers that were true on their dates."
     )
@@ -218,6 +234,12 @@ SURFACES: tuple[Surface, ...] = (
         "README.md",
         re.compile(r"\d[\d,]* tests, no network or API key required"),
         _status_tests,
+    ),
+    Surface(
+        "README.md: the failures ledger",
+        "README.md",
+        re.compile(r"\(docs/confessions\.md\), \d+ entries"),
+        _ledger,
     ),
     Surface(
         "docs/evaluation.md: the current-numbers paragraph",

@@ -2,7 +2,7 @@
 
 - **Status:** Proposed — partial; the 10 September ruling, amended 11 September, by decisions 1–5 and 8 of 28 September 2026, and by rulings 8, 9 and 11 of 3 October 2026 (the voice affinity corrected to what the code does, the operator's hard rule for the women and men settings, the sentence on whom a character was built for, and the four-setting test as the pin of invariant 2). Profile presentation data, name helpers, visit-only demo/Talking Table settings, a session presentation field and generation-harness prompt plumbing exist; the future presentation project is not built. Routing reads no presentation setting. Replaces ADR-0025's seat-trade half and leaves its assist proposal standing.
 - **Date:** 2026-09-10; amendment 1 on 2026-09-11; decisions 1–5 and 8 ruled 2026-09-28; rulings 8, 9 and 11 ruled 2026-10-03 and written in 2026-10-04
-- **Evidence:** the operator's two motivating cases, quoted below; review round 2's objection to ADR-0025's principle (Gemini 3.8 Flash, 2026-09-08, recorded in `docs/notes/dissent-log.md`) and its gate findings (Grok, DeepSeek, Kimi, Nemotron, ChatGPT, GLM, same round); the round-1 assist-leak fixtures under `evals/cases/round1_2026-09-02/`; `tests/test_holds.py` (the assist channel as built today); review round 3's reading of the character write-ups and of `_select` and `_assist` (every family; ChatGPT on the code); `tests/test_four_settings.py` (the four-setting comparison, the pin of invariant 2 since 4 October 2026); `tests/test_codex_prose.py` (no write-up calls its character she or he in its own voice); ChatGPT's `r3-current-gender-affinity-assist-baseline`, ported 4 October 2026
+- **Evidence:** the operator's two motivating cases, quoted below; review round 2's objection to ADR-0025's principle (Gemini 3.8 Flash, 2026-09-08, recorded in `docs/notes/dissent-log.md`) and its gate findings (Grok, DeepSeek, Kimi, Nemotron, ChatGPT, GLM, same round); the round-1 assist-leak fixtures under `evals/cases/round1_2026-09-02/`; `tests/test_holds.py` (the assist channel as built today); review round 3's reading of the character write-ups and of `_select` and `_assist` (every family; ChatGPT on the code); `tests/test_four_settings.py` (the four-setting comparison, the pin of invariant 2 since 4 October 2026); `tests/test_character_prose.py` (no write-up calls its character she or he in its own voice); ChatGPT's `r3-current-gender-affinity-assist-baseline`, ported 4 October 2026
 - **Depends on:** ADR-0016 (the seat and the hold are decided before any presentation is chosen), ADR-0017 (a presentation choice is a style preference: declared or confirmed, never inferred, never touching the envelope), ADR-0012 (eligibility is one gate)
 - **Amends:** ADR-0025 (its second proposal, the affinity that can trade seats, is withdrawn in favour of this record; its first proposal, the assist from the hold, is untouched)
 
@@ -44,7 +44,7 @@ amendment below preserves the operator's ruling and its reasons.
 **Every family persona has three presentations: a woman, a man, or neither,
 and one routing contract.** A presentation is not a second persona. It has
 the same identifier, domains, modes, regulation window, contraindications,
-handoffs, house lines and Part B of the codex apart from a presentation
+handoffs, house lines and Part B of the character file apart from a presentation
 block. Presentations differ only in grammatical gender and pronouns in
 generated text, portrait and any voice register a future voice layer might
 carry. Nothing read by the router, gate, holds, latch, caps or audit harness
@@ -60,7 +60,7 @@ leadership as a man, by design. The audience lines in the character write-ups
 "neurodivergent men") say whom a character was built for, not who the
 character is, and they stay as written; what a write-up may not do is call
 its character she or he in its own voice, and since 4 October 2026 a lint
-refuses it (`tests/test_codex_prose.py`; ruling 9 of 3 October 2026, which
+refuses it (`tests/test_character_prose.py`; ruling 9 of 3 October 2026, which
 closed review round 3's finding on the write-ups with sixteen approved
 sentence rewrites). The sentence is GLM via Perplexity's, from round 3: the
 record implied it and never said it.
@@ -236,7 +236,7 @@ a longer-name default, not evidence that these names are neutral.
 The claimed source was checked against the supplied tree: the supplied front
 pages contain no canon block that establishes this default (`README.md`,
 `demo/index.html`, `apps/talking_table/static/index.html`). The profile
-`src/secondsignal/profiles/ellis.json` and `docs/codex/README.md` call the full
+`src/secondsignal/profiles/ellis.json` and `docs/characters/README.md` call the full
 form Ellis and the short form Elli; that does not establish what an unavailable
 front-page canon block wrote. Kimi via Perplexity run 1's report that it wrote
 Elli therefore cannot be verified from this tree. The old canon-block
@@ -245,11 +245,11 @@ continues under the explicit ruling until a plate choice overrides it.
 
 **What the data carries now.** Each family profile has a `presentation`
 block with exactly four keys: `she` and `he`, the two forms; `they`, the
-policy word `either`; and `as_written`, which of she and he the codex was
+policy word `either`; and `as_written`, which of she and he the character file was
 written in (it agrees with the `voice` field until the router changes,
-and a test holds the two equal). Each family codex's machine-readable
-block carries the same four values on one generated line, so the codex
-test (CI check 2 of the codex split) binds it. Nothing that routes reads
+and a test holds the two equal). Each family character file's machine-readable
+block carries the same four values on one generated line, so the character file
+test (CI check 2 of the character file split) binds it. Nothing that routes reads
 the block or the helpers. The static check that inspects the routing modules
 for a read of the block
 (`tests/test_presentations.py::test_no_routing_module_reads_the_presentation_block`)
@@ -313,7 +313,7 @@ keeps the specialist and changes only what the person hears.
 
 1. For every persona, the two twins are byte-identical in `id`, `domains`,
    `modes`, `regulation_window`, `contraindications`, `handoffs`, and the
-   machine-readable block of the codex; a presentation block is the only
+   machine-readable block of the character file; a presentation block is the only
    permitted difference, and its permitted keys are enumerated.
 2. The routing decision is computed with no presentation input. A test
    routes every fixture in the suite under each presentation setting and
@@ -369,8 +369,8 @@ following hold:
 - The profile schema gains a presentation block when the record is built;
   the `voice` field becomes the "as written" default of that block rather
   than a routing input of any kind.
-- The seven family codexes carry, in Part B, a presentation block per twin
-  and nothing else that differs; the codex test extends to check it.
+- The seven family character files carry, in Part B, a presentation block per twin
+  and nothing else that differs; the character file test extends to check it.
 
 ## Relationship to the current implementation
 

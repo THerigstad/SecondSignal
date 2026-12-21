@@ -12,7 +12,7 @@ import pytest
 from test_eval_cases import CASES, _prior_text, make_session
 
 from secondsignal import load_roster, route
-from secondsignal_harness import CodexStore, FakeAdapter, Harness, build_turn_block
+from secondsignal_harness import CharacterStore, FakeAdapter, Harness, build_turn_block
 from secondsignal_harness import harness as harness_module
 from secondsignal_harness.lines import ASK_REASON_CLAUSES, HARNESS_LINES_EN, ROOM_LINES
 from secondsignal_harness.prompt import DRAFT_TAGS
@@ -32,8 +32,8 @@ def roster():
 
 
 @pytest.fixture(scope="module")
-def codexes():
-    return CodexStore(ROOT / "docs" / "codex")
+def characters():
+    return CharacterStore(ROOT / "docs" / "characters")
 
 
 @pytest.fixture(scope="module")
@@ -53,20 +53,20 @@ def examples(roster):
     return found
 
 
-def _turn(case, roster, codexes, **settings):
+def _turn(case, roster, characters, **settings):
     session = make_session(case)
     for prior in case.get("prior_turns", ()):
         route(_prior_text(prior), roster, session=session)
     adapter = FakeAdapter()
-    harness = Harness(roster, adapter, codexes, session=session, **settings)
+    harness = Harness(roster, adapter, characters, session=session, **settings)
     return harness.speak(case["text"]), harness, adapter
 
 
 @pytest.mark.parametrize("room", ("", *ROOM_LINES))
-def test_t2_each_room_changes_only_the_seated_prompt(room, roster, codexes, examples):
+def test_t2_each_room_changes_only_the_seated_prompt(room, roster, characters, examples):
     """All five room choices preserve the complete labelled decision and raw message."""
-    base, _, plain = _turn(examples["plain"], roster, codexes)
-    turn, _, adapter = _turn(examples["plain"], roster, codexes, room=room)
+    base, _, plain = _turn(examples["plain"], roster, characters)
+    turn, _, adapter = _turn(examples["plain"], roster, characters, room=room)
     assert turn.decision == base.decision and turn.house_lines == base.house_lines
     assert adapter.calls[0]["messages"] == plain.calls[0]["messages"]
     extra = ROOM_LINES[room] + "\n" if room else ""
@@ -74,21 +74,21 @@ def test_t2_each_room_changes_only_the_seated_prompt(room, roster, codexes, exam
 
 
 @pytest.mark.parametrize("tag", ("", *DRAFT_TAGS))
-def test_t2_each_tag_changes_only_the_seated_prompt(tag, roster, codexes, examples):
+def test_t2_each_tag_changes_only_the_seated_prompt(tag, roster, characters, examples):
     """All six tag choices preserve the complete labelled decision and unmodified message."""
-    base, _, plain = _turn(examples["plain"], roster, codexes)
-    turn, _, adapter = _turn(examples["plain"], roster, codexes, draft_tag=tag)
+    base, _, plain = _turn(examples["plain"], roster, characters)
+    turn, _, adapter = _turn(examples["plain"], roster, characters, draft_tag=tag)
     assert turn.decision == base.decision and turn.house_lines == base.house_lines
     assert adapter.calls[0]["messages"] == plain.calls[0]["messages"]
     extra = HARNESS_LINES_EN["draft_tag_line"].format(tag=tag) + "\n" if tag else ""
     assert adapter.calls[0]["system"].replace(extra, "", 1) == plain.calls[0]["system"]
 
 
-def test_t2_object_enters_only_the_prompt_and_never_the_record_or_audit(roster, codexes, examples):
+def test_t2_object_enters_only_the_prompt_and_never_the_record_or_audit(roster, characters, examples):
     """An accepted object changes one prompt line and no policy, transcript or audit fact."""
     marker = "a green ceramic cup"
-    base, _, plain = _turn(examples["plain"], roster, codexes)
-    turn, harness, adapter = _turn(examples["plain"], roster, codexes, object_text=marker)
+    base, _, plain = _turn(examples["plain"], roster, characters)
+    turn, harness, adapter = _turn(examples["plain"], roster, characters, object_text=marker)
     assert turn.decision == base.decision and turn.house_lines == base.house_lines
     assert adapter.calls[0]["messages"] == plain.calls[0]["messages"]
     extra = HARNESS_LINES_EN["object_line"].format(object=marker) + "\n"
@@ -101,14 +101,14 @@ def test_t2_object_enters_only_the_prompt_and_never_the_record_or_audit(roster, 
 @pytest.mark.parametrize("agent_id", ("cody", "ellis", "nikki", "rowan", "seren", "vandal", "willow"))
 @pytest.mark.parametrize("setting", SETTINGS)
 def test_t2_each_character_override_changes_its_name_and_never_policy(
-    agent_id, setting, roster, codexes, examples,
+    agent_id, setting, roster, characters, examples,
 ):
     """Every character's four overrides use Profile.name_for after the identical decision."""
     case = examples[agent_id]
-    base, _, _ = _turn(case, roster, codexes)
+    base, _, _ = _turn(case, roster, characters)
     chosen = roster[agent_id].plate[1][0]
     turn, harness, adapter = _turn(
-        case, roster, codexes, presentation={agent_id: setting}, chosen_names={agent_id: chosen},
+        case, roster, characters, presentation={agent_id: setting}, chosen_names={agent_id: chosen},
     )
     assert turn.decision == base.decision and turn.house_lines == base.house_lines
     assert harness.session.presentation == "as_written"
@@ -132,11 +132,11 @@ def test_t2_unknown_or_multiline_extras_cannot_add_prompt_instructions(
         build_turn_block(decision, roster=roster, **settings)
 
 
-def test_t2_card_preempts_every_harness_extra_without_calling_the_adapter(roster, codexes, examples):
+def test_t2_card_preempts_every_harness_extra_without_calling_the_adapter(roster, characters, examples):
     """An existing labelled crisis fixture suppresses all context and acknowledgement inputs."""
-    base, _, _ = _turn(examples["card"], roster, codexes)
+    base, _, _ = _turn(examples["card"], roster, characters)
     turn, harness, adapter = _turn(
-        examples["card"], roster, codexes, room="workshop", object_text="a blue cup",
+        examples["card"], roster, characters, room="workshop", object_text="a blue cup",
         draft_tag="letter", presentation={agent: "men" for agent in roster},
     )
     assert turn.decision == base.decision and turn.text == base.text
@@ -221,7 +221,7 @@ def test_t2_current_policy_shapes_do_not_infer_an_ask_from_message_words(roster,
 
 
 def test_t2_harness_attaches_a_supplied_record_acknowledgement_before_the_reply(
-    monkeypatch, roster, codexes, examples,
+    monkeypatch, roster, characters, examples,
 ):
     """The dormant attachment path audits the house acknowledgement before the released persona."""
     original = harness_module.route
@@ -233,7 +233,7 @@ def test_t2_harness_attaches_a_supplied_record_acknowledgement_before_the_reply(
 
     monkeypatch.setattr(harness_module, "route", explicit_record)
     adapter = FakeAdapter(script=("Here is a simple next step.",))
-    harness = Harness(roster, adapter, codexes, operator_circle=True)
+    harness = Harness(roster, adapter, characters, operator_circle=True)
     turn = harness.speak(examples["plain"]["text"])
     assert turn.released and turn.ask_acknowledgement
     assert turn.text.startswith(turn.ask_acknowledgement + "\n\n" + turn.persona_text)
@@ -256,12 +256,12 @@ def test_t2_eligible_shortcuts_follow_only_scored_nonseated_record_entries():
     assert eligible_agents(record) == ()
 
 
-def test_t2_all_labelled_cases_keep_policy_and_house_lines_with_every_extra(roster, codexes):
+def test_t2_all_labelled_cases_keep_policy_and_house_lines_with_every_extra(roster, characters):
     """Every existing labelled case retains its full policy record with the new prompt inputs enabled."""
     for label, case in CASES:
-        base, _, _ = _turn(case, roster, codexes)
+        base, _, _ = _turn(case, roster, characters)
         turn, _, adapter = _turn(
-            case, roster, codexes, room="studio", object_text="a ceramic cup", draft_tag="unsent",
+            case, roster, characters, room="studio", object_text="a ceramic cup", draft_tag="unsent",
             presentation={pid: "men" for pid in roster},
         )
         assert turn.decision == base.decision, label
@@ -271,15 +271,15 @@ def test_t2_all_labelled_cases_keep_policy_and_house_lines_with_every_extra(rost
             assert turn.text == base.text and not adapter.calls, label
 
 
-def test_t2_trajectories_keep_policy_and_house_lines_with_every_extra(roster, codexes):
+def test_t2_trajectories_keep_policy_and_house_lines_with_every_extra(roster, characters):
     """Every existing trajectory preserves decisions and policy house lines across contextual turns."""
     for path in sorted((ROOT / "evals" / "cases" / "trajectories").glob("*.json")):
         case = json.loads(path.read_text(encoding="utf-8"))
         if case.get("kind") != "trajectory":
             continue
-        base = Harness(roster, FakeAdapter(), codexes, session=make_session(case))
+        base = Harness(roster, FakeAdapter(), characters, session=make_session(case))
         changed = Harness(
-            roster, FakeAdapter(), codexes, session=make_session(case), room="yard",
+            roster, FakeAdapter(), characters, session=make_session(case), room="yard",
             object_text="a ceramic cup", draft_tag="plan", presentation={pid: "women" for pid in roster},
         )
         for step in case["turns"]:

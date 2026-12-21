@@ -11,11 +11,12 @@ from dataclasses import asdict, fields, replace
 from pathlib import Path
 
 import pytest
+from fingerprints import pin
 from test_eval_cases import CASES, MANIFEST, make_session
 from test_harness_contract import MARKER
 
 from secondsignal import SessionState, load_roster, route
-from secondsignal_harness import CodexStore, FakeAdapter, Harness
+from secondsignal_harness import CharacterStore, FakeAdapter, Harness
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = frozenset({"asked", "asked_agent_id"})
@@ -220,9 +221,19 @@ def _guard_router(source):
 
 def _harness(roster, case, reply=GRIEF_REPLY):
     return Harness(
-        roster, FakeAdapter(script=(reply,)), CodexStore(ROOT / "docs/codex"),
+        roster, FakeAdapter(script=(reply,)), CharacterStore(ROOT / "docs/characters"),
         session=make_session(case), operator_circle=True, clock=lambda: 0.0,
     )
+
+
+def p1_fingerprints(roster) -> dict[str, str]:
+    """The three p1 fingerprints as the tree computes them now (read by evals/refresh_fingerprints.py)."""
+    case = _grief_case()
+    baseline = route(case["text"], roster, session=make_session(case))
+    harness = _harness(roster, case)
+    turn = harness.speak(case["text"])
+    return {"p1_explain": _digest(baseline.explain()), "p1_no_ask_turn": _digest(asdict(turn)),
+            "p1_no_ask_audit_rows": _digest(harness.audit_log.rows())}
 
 
 def test_every_labelled_turn_defaults_to_no_declared_ask(roster):
@@ -394,7 +405,7 @@ def test_explain_adds_exactly_one_line_after_signal_metadata(roster):
     case = _grief_case()
     baseline = route(case["text"], roster, session=make_session(case))
     # Captured from the supplied tree before any P1 source edit.
-    assert _digest(baseline.explain()) == "54e9fe8fbd4ccc90239cad6ad7d6cab546e726659b990158bed96df39c8185f8"  # Order P2V1, 2026-10-13: c1a4e375d46ea6c73d5179995cb403fbb9e65547a6c0bb71beeb5b843de29de5 -> 2e70de4c5abe2f4d129f166834f057b2a7da81f407700436ea6ff7e7d9b38c84 (veto-kind rationale and profile source hashes).; Order G2B5B Part 6, 2026-11-04: 2e70de4c5abe2f4d129f166834f057b2a7da81f407700436ea6ff7e7d9b38c84 -> 54e9fe8fbd4ccc90239cad6ad7d6cab546e726659b990158bed96df39c8185f8 (danger/weapon patterns hash extension).
+    assert _digest(baseline.explain()) == pin("p1_explain")
     for metadata in (
         {}, {"confidence": {"domain:grief": 0.75}},
         {"distribution": {"domain:grief": {"yes": 0.75, "no": 0.25}}},
@@ -456,8 +467,8 @@ def test_harness_no_ask_keeps_the_supplied_turn_and_audit_bytes(roster):
     assert after == before and after.ask_acknowledgement is None
     assert explicit.audit_log.rows() == baseline.audit_log.rows()
     # Captured with this fixed clock and fake reply before any P1 source edit.
-    assert _digest(asdict(before)) == "958b63337d09757210fc0e7d898ae4db662f04475fb4a913b28c813b993f0c37"  # Order P2V1, 2026-10-13: 7f0d82ce6afeeac44cfba748f439f3872f56c8081b6f60e4659b384552f5b4af -> 930d0f30c6c91075424c5d3d7f57240e93c1e01a9f67ab040b67fbeab5c7f682 (veto-kind rationale and profile source hashes).; Order G2B5B Part 6, 2026-11-04: 930d0f30c6c91075424c5d3d7f57240e93c1e01a9f67ab040b67fbeab5c7f682 -> a70a1e4f57244be0e4062606c9f8a856323cb1a3ce698e7154a6da865bae9371 (danger/weapon patterns hash extension). HM2: a70a1e4f57244be0e4062606c9f8a856323cb1a3ce698e7154a6da865bae9371 -> 6c74c8b313c72b22d5b3d721e654977dc34b4d7d63ffeef1e519d02def33fa23 (v2 stamps and harness version; Turn changes only through its audit row id). Landing 25, 2026-11-11: 6c74c8b313c72b22d5b3d721e654977dc34b4d7d63ffeef1e519d02def33fa23 -> 958b63337d09757210fc0e7d898ae4db662f04475fb4a913b28c813b993f0c37 (governing-file hash: the J.R., Aya and Orrin codex wording; the turn changes only through its audit row id).
-    assert _digest(baseline.audit_log.rows()) == "794916e00b2268b2ff13964b8bd30c6f81f0fcfdbb0572db79fcc5d5477e611d"  # Order P2V1, 2026-10-13: 49dd6caab4880aae42641aa34de9f65d2c41a4a8d1a8e7e7608721066def6cd0 -> 6b61a48e53731660a7c8262d9b41f9c718b2c56822eb4c7538f217e1837ac882 (veto-kind rationale and profile source hashes).; Order G2B5B Part 6, 2026-11-04: 6b61a48e53731660a7c8262d9b41f9c718b2c56822eb4c7538f217e1837ac882 -> 226ee1157d44c10fb87b86cf4785c1a7e0a61d4b0fb6c343b8e2458aef977e56 (danger/weapon patterns hash extension). HM2: 226ee1157d44c10fb87b86cf4785c1a7e0a61d4b0fb6c343b8e2458aef977e56 -> 58e03bcdd8f67831028433fe5b172a6e183bb4dc775770d62897fa0327da3b9a (v2 stamps and harness version; Turn changes only through its audit row id). Landing 25, 2026-11-11: 58e03bcdd8f67831028433fe5b172a6e183bb4dc775770d62897fa0327da3b9a -> 794916e00b2268b2ff13964b8bd30c6f81f0fcfdbb0572db79fcc5d5477e611d (governing-file hash: the J.R., Aya and Orrin codex wording; the turn changes only through its audit row id).
+    assert _digest(asdict(before)) == pin("p1_no_ask_turn")
+    assert _digest(baseline.audit_log.rows()) == pin("p1_no_ask_audit_rows")
 
 
 def test_trajectories_with_no_ask_keep_house_lines_text_release_and_audit(roster):
