@@ -235,8 +235,8 @@ Consequences of this being data rather than prose:
   a character file and no profile: they narrate, offline, and are never routable, and
   a test walks every profile file to make sure nothing hands a person to them.
 
-Each of the ten characters has a icon, and so do the house and the Security
-Division: one plain mark each, all in the same hand, with no text inside any
+Each of the ten characters has an icon, and so do the house and the
+narrators: one plain mark each, all in the same hand, with no text inside any
 of them. Five image models each drew all twelve from one written brief, and
 the operator chose every icon by eye; who drew which, and the brief word for
 word, are on record in [`docs/assets/`](assets/README.md).

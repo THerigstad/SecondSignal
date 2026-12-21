@@ -58,8 +58,8 @@ the reason it was looked at.
   result pages.
 - **`social-preview.png`** (1280 × 640). The house with the mark in one
   corner, composed on 10 September 2026 for the repository's social preview
-  so a link unfurls with the house. Not used in the README. What GitHub
-  actually serves is a JPEG edition of this file, uploaded by hand in the
+  so a link unfurls with the house; it is also the banner at the top of the
+  README. What GitHub actually serves is a JPEG edition of this file, uploaded by hand in the
   repository settings on 10 September 2026 because the settings page holds
   uploads under one megabyte and the PNG is over it; the JPEG is the same
   picture re-encoded and is not committed, so the committed PNG remains the
@@ -81,7 +81,7 @@ the reason it was looked at.
   committed byte for byte; the house's and Ellis's had a faint grey box
   behind the drawing, lifted to pure white at the operator's word with the
   drawing unchanged, and the prompts file records both hashes. Used in the
-  README, beside the characters.
+  README, under the house picture, and in the guide, beside the characters.
 
 ## Palette
 

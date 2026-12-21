@@ -1,3 +1,5 @@
+![The seven-room house at dusk with the SecondSignal doorway mark in the corner.](docs/assets/social-preview.png)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/secondsignal-mark-dark.svg">
   <img src="docs/assets/secondsignal-mark.svg" alt="SecondSignal mark: two nested open doorways on one baseline" width="72" height="72">
@@ -37,6 +39,26 @@ type leaves the page, and every number on it comes from that run
 ([how it was built and what its acceptance run measured](docs/notes/demo-build-2026-09-11.md)).
 
 ![Seven open rooms in a shallow concrete arc, each lit the same warm amber, facing an empty gravel courtyard with one stone bench at dusk. Nobody is seated: which room lights up is decided outside the rooms.](docs/assets/secondsignal-house.png)
+
+<p>
+<img src="docs/assets/icon-the-house.png" alt="The house's icon: two open doorways, a narrower one standing inside a taller one, on one baseline." width="56" height="56">
+<img src="docs/assets/icon-nikki.png" alt="Nikki's icon: five dots that grow as they rise to the right, ending in a small burst of rays." width="56" height="56">
+<img src="docs/assets/icon-cody.png" alt="Cody's icon: a cairn of three smooth stones, stacked and balanced on a level line." width="56" height="56">
+<img src="docs/assets/icon-vandal.png" alt="Vandal's icon: a jester's cap with three drooping, bell-tipped points and one slice shifted sideways, like a glitch." width="56" height="56">
+<img src="docs/assets/icon-seren.png" alt="Seren's icon: one unbroken line that loops loosely, then straightens into an arrow." width="56" height="56">
+<img src="docs/assets/icon-rowan.png" alt="Rowan's icon: a humped footbridge over one round arch, joining two low banks." width="56" height="56">
+<img src="docs/assets/icon-ellis.png" alt="Ellis's icon: boot prints walking up the page." width="56" height="56">
+<img src="docs/assets/icon-willow.png" alt="Willow's icon: a weeping willow, one trunk splitting into two arching boughs hung with long strands." width="56" height="56">
+<img src="docs/assets/icon-narrators.png" alt="The narrators' icon: an open book with blank pages and ribbon bookmarks hanging below its spine." width="56" height="56">
+<img src="docs/assets/icon-orrin.png" alt="Orrin's icon: a heavy square safe with two hinges, two short feet and a small heart where the dial would be." width="56" height="56">
+<img src="docs/assets/icon-aya.png" alt="Aya's icon: two flat lines of still water over one large, smooth stone." width="56" height="56">
+<img src="docs/assets/icon-jr.png" alt="J.R.'s icon: a round pinboard with three pins joined by string into a triangle, the bottom string cut." width="56" height="56">
+</p>
+
+Left to right: the house, Nikki, Cody, Vandal, Seren, Rowan, Ellis, Willow,
+the narrators, Orrin, Aya and J.R.
+The characters and how their icons were made are in
+[the guide](docs/guide.md#agent-profiles-are-data).
 
 **The thesis in one sentence:** in a system of AI personas, authority over
 what happens next is anchored in sources, not in sentences — safety inferences
