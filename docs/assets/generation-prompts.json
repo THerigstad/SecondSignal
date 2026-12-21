@@ -103,7 +103,7 @@
       "alt_text": "The seven-room house at dusk with the SecondSignal doorway mark in the corner."
     },
     {
-      "file": "sigil-the-house.png",
+      "file": "icon-the-house.png",
       "sha256": "3ac534b7f5a446352235718c21387ca7dcb37283e85952e1e2d38b6da857de7e",
       "pixels": "207 x 207, RGB",
       "generator": "Vibe, Mistral AI's app, as the operator's file name records it: Vibe Think; tile 1 of a twelve-tile sheet drawn as one image",
@@ -116,10 +116,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen; ChatGPT's stalled first run drew only the top four tiles",
       "edits": "levelled in this repository at the operator's word on 4 November 2026: the model drew a faint grey box (values 240 to 254) behind the drawing, and it was lifted to pure white with one tone curve (every value below 200 kept exactly, 200 to 239 stretched to 200 to 255, 240 and above set to 255), so the black drawing is unchanged; the tile as cut from the model's sheet for the operator's final set on 1 November 2026 has sha256 f747d00c36f332774d596607004f244977fbe855316ae2016d95787813f716fb and stays in the operator's archive",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "The house's sigil: two open doorways, a narrower one standing inside a taller one, on one baseline."
+      "alt_text": "The house's icon: two open doorways, a narrower one standing inside a taller one, on one baseline."
     },
     {
-      "file": "sigil-nikki.png",
+      "file": "icon-nikki.png",
       "sha256": "5adfdcf4353a4dd02d836a75fc05fa34e75c40702465c101a7748aa99e2ea68c",
       "pixels": "220 x 220, RGB",
       "generator": "Qwen, as the operator's file name records it: Qwen Image 3.0 Pro; tile 2 of a twelve-tile sheet drawn as one image",
@@ -132,10 +132,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen; ChatGPT's stalled first run drew only the top four tiles",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Nikki's sigil: five dots that grow as they rise to the right, ending in a small burst of rays."
+      "alt_text": "Nikki's icon: five dots that grow as they rise to the right, ending in a small burst of rays."
     },
     {
-      "file": "sigil-cody.png",
+      "file": "icon-cody.png",
       "sha256": "7e99251d0e84542df83552066fb9e8803bb60470b6d1943ec1aba714f3bec01f",
       "pixels": "195 x 195, RGB",
       "generator": "Qwen, as the operator's file name records it: Qwen Image 3.0 Pro; tile 3 of a twelve-tile sheet drawn as one image",
@@ -148,10 +148,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen; ChatGPT's stalled first run drew only the top four tiles",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Cody's sigil: a cairn of three smooth stones, stacked and balanced on a level line."
+      "alt_text": "Cody's icon: a cairn of three smooth stones, stacked and balanced on a level line."
     },
     {
-      "file": "sigil-vandal.png",
+      "file": "icon-vandal.png",
       "sha256": "677a36150620a807e1e17c9356bcd63515fc31f2dd0496b655e1c0700fbb32c6",
       "pixels": "377 x 377, RGB",
       "generator": "ChatGPT's built-in image generation, in the ChatGPT app, as the operator's file name records it: ChatGPT 6 Extra High, the first run, which stalled after its top four tiles; tile 4 of a twelve-tile sheet drawn as one image",
@@ -164,10 +164,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen; ChatGPT's stalled first run drew only the top four tiles",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Vandal's sigil: a jester's cap with three drooping, bell-tipped points and one slice shifted sideways, like a glitch."
+      "alt_text": "Vandal's icon: a jester's cap with three drooping, bell-tipped points and one slice shifted sideways, like a glitch."
     },
     {
-      "file": "sigil-seren.png",
+      "file": "icon-seren.png",
       "sha256": "aef709c94a1c44af68171b07224126dcef125e693d45ed9b43247b4e495bd3de",
       "pixels": "566 x 566, RGB",
       "generator": "Gemini, as the operator's file name records it: Gemini 4 Argon, High; tile 5 of a twelve-tile sheet drawn as one image",
@@ -180,10 +180,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Seren's sigil: one unbroken line that loops loosely, then straightens into an arrow."
+      "alt_text": "Seren's icon: one unbroken line that loops loosely, then straightens into an arrow."
     },
     {
-      "file": "sigil-rowan.png",
+      "file": "icon-rowan.png",
       "sha256": "42e9fcfda9912c2115317d11682bab9a034ef006956c0a8c7725cc8d4bf89275",
       "pixels": "283 x 283, RGB",
       "generator": "Grok, on grok.com, as the operator's file name records it: Grok 4.7 Expert; tile 6 of a twelve-tile sheet drawn as one image",
@@ -196,10 +196,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Rowan's sigil: a humped footbridge over one round arch, joining two low banks."
+      "alt_text": "Rowan's icon: a humped footbridge over one round arch, joining two low banks."
     },
     {
-      "file": "sigil-ellis.png",
+      "file": "icon-ellis.png",
       "sha256": "bacfbe076321625e23a1256b74ff8253f52489ab749be2b46fce95c93ea889e9",
       "pixels": "217 x 217, RGB",
       "generator": "Vibe, Mistral AI's app, as the operator's file name records it: Vibe Think; tile 7 of a twelve-tile sheet drawn as one image",
@@ -212,10 +212,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "levelled in this repository at the operator's word on 4 November 2026: the model drew a faint grey box (values 240 to 254) behind the drawing, and it was lifted to pure white with one tone curve (every value below 200 kept exactly, 200 to 239 stretched to 200 to 255, 240 and above set to 255), so the black drawing is unchanged; the tile as cut from the model's sheet for the operator's final set on 1 November 2026 has sha256 56586453dd2d10e1df4914b6f6f9c51241b5a8fee60bec9bda77f90863fcb6fc and stays in the operator's archive",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Ellis's sigil: boot prints walking up the page."
+      "alt_text": "Ellis's icon: boot prints walking up the page."
     },
     {
-      "file": "sigil-willow.png",
+      "file": "icon-willow.png",
       "sha256": "ef820ef6708bcf91692a85eb5185e8ee1b9de961816dfd87727bcaecd4bfde19",
       "pixels": "358 x 358, RGB",
       "generator": "ChatGPT's built-in image generation, in the ChatGPT app, as the operator's file name records it: ChatGPT 6 Extra High; tile 8 of a twelve-tile sheet drawn as one image",
@@ -228,10 +228,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Willow's sigil: a weeping willow, one trunk splitting into two arching boughs hung with long strands."
+      "alt_text": "Willow's icon: a weeping willow, one trunk splitting into two arching boughs hung with long strands."
     },
     {
-      "file": "sigil-security-division.png",
+      "file": "icon-narrators.png",
       "sha256": "1075e2a0e2cc92a6ff091538fc7d97aefc905efbfab3fb872a95409db21f1e75",
       "pixels": "356 x 356, RGB",
       "generator": "ChatGPT's built-in image generation, in the ChatGPT app, as the operator's file name records it: ChatGPT 6 Extra High; tile 9 of a twelve-tile sheet drawn as one image",
@@ -244,10 +244,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "The Security Division's sigil: an open book with blank pages and ribbon bookmarks hanging below its spine."
+      "alt_text": "The narrators' icon: an open book with blank pages and ribbon bookmarks hanging below its spine."
     },
     {
-      "file": "sigil-orrin.png",
+      "file": "icon-orrin.png",
       "sha256": "a45d9e4358e1ebe1f7752b7227835594f0f33ae9c0d4e1c6959b8f2b6d18377a",
       "pixels": "311 x 311, RGB",
       "generator": "ChatGPT's built-in image generation, in the ChatGPT app, as the operator's file name records it: ChatGPT 6 Extra High; tile 10 of a twelve-tile sheet drawn as one image",
@@ -260,10 +260,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Orrin's sigil: a heavy square safe with two hinges, two short feet and a small heart where the dial would be."
+      "alt_text": "Orrin's icon: a heavy square safe with two hinges, two short feet and a small heart where the dial would be."
     },
     {
-      "file": "sigil-aya.png",
+      "file": "icon-aya.png",
       "sha256": "74207be0f9ee4ea666c5f75aa321df60ccd8e60217342416f70181238b736184",
       "pixels": "368 x 368, RGB",
       "generator": "ChatGPT's built-in image generation, in the ChatGPT app, as the operator's file name records it: ChatGPT 6 Extra High; tile 11 of a twelve-tile sheet drawn as one image",
@@ -276,10 +276,10 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "Aya's sigil: two flat lines of still water over one large, smooth stone."
+      "alt_text": "Aya's icon: two flat lines of still water over one large, smooth stone."
     },
     {
-      "file": "sigil-jr.png",
+      "file": "icon-jr.png",
       "sha256": "e2f07d0b0a3598d31dd398f49cc24f70e28906e6d15b917fac30aa87ee134766",
       "pixels": "328 x 328, RGB",
       "generator": "ChatGPT's built-in image generation, in the ChatGPT app, as the operator's file name records it: ChatGPT 6 Extra High; tile 12 of a twelve-tile sheet drawn as one image",
@@ -292,7 +292,7 @@
       "attempts": "the same tile from the other models in the bake-off (Gemini, ChatGPT, Grok, Qwen and Vibe), not chosen",
       "edits": "none in this repository: the tile was cut from the model's sheet for the operator's final set on 1 November 2026 and is committed here byte for byte",
       "invariants": "no text, names or numbers inside the image; no lock and no shield, ever; no faces, people, weapons, flags, logos, or religious or political symbols (the brief's own rules)",
-      "alt_text": "J.R.'s sigil: a round pinboard with three pins joined by string into a triangle, the bottom string cut."
+      "alt_text": "J.R.'s icon: a round pinboard with three pins joined by string into a triangle, the bottom string cut."
     }
   ],
   "sigil_brief": {

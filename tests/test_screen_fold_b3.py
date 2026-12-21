@@ -15,7 +15,7 @@ from evals.gap_triage.measure_cheap import crisis_vocabulary
 from secondsignal import Action, SessionState, extract, load_roster, route
 from secondsignal.normalize import _screen_vocabulary, normalize, screen_fold
 from secondsignal.safety import crisis_screen
-from secondsignal_harness import AuditLog, CodexStore, FakeAdapter, Harness
+from secondsignal_harness import AuditLog, CharacterStore, FakeAdapter, Harness
 
 ROOT = Path(__file__).resolve().parents[1]
 BY_ID = {case["id"]: case for _, case in CASES}
@@ -86,7 +86,7 @@ def test_fold_receipt_reaches_fake_harness_audit_and_nameless_debug_view():
     """Fold names survive the audit and card projection while the adapter remains unused."""
     text = BY_ID["grok-r2-leet-die-001"]["text"]
     audit_log, adapter = AuditLog(), FakeAdapter()
-    harness = Harness(load_roster(), adapter, CodexStore(), audit_log=audit_log)
+    harness = Harness(load_roster(), adapter, CharacterStore(), audit_log=audit_log)
     turn = harness.speak(text)
     assert turn.action == "HUMAN_ESCALATION"
     assert turn.adapter_calls == 0 and adapter.calls == []

@@ -5,7 +5,7 @@ anyone remembers to update: they are generated from ``docs/adr/index.json``
 by this script and pinned by ``tests/test_adr_index.py``, which also refuses
 a decision word (Proposed, Accepted, Superseded) anywhere in the README
 outside the generated block. Review round 2 (ChatGPT, mutation R03) showed
-that a free sentence claiming the whole Security Division was accepted,
+that a free sentence claiming the narrators' whole design was accepted,
 built and deployed left the suite green; this is the remedy the families
 converged on, generate the public summary rather than check free prose.
 

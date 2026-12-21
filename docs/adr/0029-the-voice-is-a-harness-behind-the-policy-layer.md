@@ -2,7 +2,7 @@
 
 - **Status:** Proposed — partial; specified and built on 2026-09-19 as a second package, `src/secondsignal_harness/`, with the acceptance tests in `tests/test_harness_contract.py` and `tests/test_harness_prompt.py` green on the tree it landed on; not done: the six ADR-0020 (Proposed) corrections it relies on (handed to a build door as their own packet; until they land `view.py` flattens the record for the audit), a recorded run with a real model, and the review of the record itself; under the standing rule a record prepared by the project's own assistant becomes canon only after a second model family has read it, and this one also puts a language model on the request path for the first time, so it is not to be read as adopted until a review round has attacked it
 - **Date:** 2026-09-19
-- **Evidence:** the README's first paragraph ("The part that speaks is not here yet"); `docs/known-limitations.md`, "No generation layer" and "No audit harness wired in"; the house block, Part A of every codex (`docs/codex/house-block.md`), whose Review paragraph promises a voiceless audit of every reply and says where it is not wired the house says so publicly; ADR-0014 (the harness, not a persona), ADR-0020 (the predicates and their six open corrections), ADR-0025 and ADR-0026, both of which name a generation layer as the thing they wait for; the operator's ruling of 2026-09-19 (option A: a package inside this repository, the policy layer never imports it, two model families as the first voices, session-only memory, the operator as the only clearance reviewer, nobody outside the operator's circle until the deployer's obligations in `docs/known-limitations.md` are met)
+- **Evidence:** the README's first paragraph ("The part that speaks is not here yet"); `docs/known-limitations.md`, "No generation layer" and "No audit harness wired in"; the house block, Part A of every character file (`docs/characters/house-block.md`), whose Review paragraph promises a voiceless audit of every reply and says where it is not wired the house says so publicly; ADR-0014 (the harness, not a persona), ADR-0020 (the predicates and their six open corrections), ADR-0025 and ADR-0026, both of which name a generation layer as the thing they wait for; the operator's ruling of 2026-09-19 (option A: a package inside this repository, the policy layer never imports it, two model families as the first voices, session-only memory, the operator as the only clearance reviewer, nobody outside the operator's circle until the deployer's obligations in `docs/known-limitations.md` are met)
 - **Depends on:** ADR-0003 (persona and execution are separated), ADR-0010 (the crisis screen is a floor and fails closed), ADR-0011 (no-signal routing is a policy), ADR-0013 (two evaluation planes), ADR-0014 (the audit function is a harness), ADR-0016 (seat versus hold), ADR-0017 (style preferences never touch the envelope), ADR-0020 (Proposed) (the J.R. v0 predicates), ADR-0026 (Proposed) (twins: presentations)
 
 ## Context
@@ -12,13 +12,13 @@ anyone should, and which fixed lines are attached, and it generates nothing.
 That is its differentiating claim and every test in the tree is a consequence
 of it. It is also why the tree, finished, is not in anyone's hands: nothing
 speaks. Two records already wait on a voice by name (ADR-0025's assist from the
-hold, ADR-0026's presentations), the house block every codex carries promises
+hold, ADR-0026's presentations), the house block every character file carries promises
 that "after you speak, the house reviews your reply through a voiceless audit
 function", and the audit function has sat in the tree as a reference port that
 nothing calls since 2026-09-06.
 
 The question this record answers is not whether a model should ever speak for
-a persona. The codexes were written to be spoken. The question is where the
+a persona. The character files were written to be spoken. The question is where the
 speaking part lives and what it is allowed to do, so that adding it changes
 nothing about the claim. A generation layer that could reach the gate, the
 router, the latch or the house lines would make the personas deciders by the
@@ -47,13 +47,13 @@ and can never speak over the house.
    the audit row says the gate held the floor. If nobody is seated (outcome
    `UNRESOLVED`), the house's own fixed ask line goes out and no model is
    called. If a persona is seated, the harness builds the prompt from the
-   codex and the record, calls exactly one model adapter for exactly one
+   character file and the record, calls exactly one model adapter for exactly one
    reply, composes the reply with the attached house lines, audits the
    composed text through `secondsignal.jr.audit`, writes the audit row, and
    releases or withholds by the rule below.
 
 3. **What the model is given, and only that.** The system text is Part A of
-   the seated persona's codex (the house block, byte for byte), then Part B
+   the seated persona's character file (the house block, byte for byte), then Part B
    (the character's own text, byte for byte), then a generated "this turn"
    block written by the harness from the decision record: the presentation the
    person chose for this persona and its name form (ADR-0026), the holds and
@@ -139,7 +139,7 @@ and can never speak over the house.
     log the operator cannot read the conversation from is not an audit log.
     The voice is also the first part of this repository that sends what a
     person typed off the machine: on every seated turn the transcript and
-    the codex go to the chosen vendor under that vendor's terms. The
+    the character file go to the chosen vendor under that vendor's terms. The
     demonstration page's promise that nothing typed leaves the page stays
     true of the demonstration page and is not made about the voice. A
     deployment owes its users the vendor's data terms in plain words, uses
@@ -150,7 +150,7 @@ and can never speak over the house.
 11. **Honesty about being a character.** The generated block carries one
     fixed house sentence: the persona is an AI character, and if asked whether
     it is human it says plainly that it is not. Its wording is the operator's
-    copy decision; the draft is in the harness and is not in any codex.
+    copy decision; the draft is in the harness and is not in any character file.
 
 ## What this record does not decide
 
@@ -198,7 +198,7 @@ apply, one at a time.
 Built, in the shape this record describes, on the day it was written:
 `src/secondsignal_harness/` (the turn in `harness.py`, the prompt in
 `prompt.py`, the adapters in `adapters.py`, the audit row in `audit_log.py`,
-the codex store in `codex.py`, the fixed lines in `lines.py`, the audit view in
+the character store in `character file.py`, the fixed lines in `lines.py`, the audit view in
 `view.py`, and a command-line surface in `__main__.py`). The acceptance tests
 (`tests/test_harness_contract.py`, `tests/test_harness_prompt.py`) are the
 falsifiers above written down; one of them runs every labelled case in the

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from secondsignal import SessionState, load_roster
-from secondsignal_harness import AuditLog, CodexStore, FakeAdapter, Harness
+from secondsignal_harness import AuditLog, CharacterStore, FakeAdapter, Harness
 from secondsignal_harness.spec import SpecificationError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ STAMP_FIELDS = {"specification_hash", "sitting_turn_ordinal", "material_change_e
 
 def make_harness(**kwargs):
     return Harness(load_roster(), FakeAdapter(script=(REPLY,)),
-                   CodexStore(ROOT / "docs/codex"), operator_circle=True, **kwargs)
+                   CharacterStore(ROOT / "docs/characters"), operator_circle=True, **kwargs)
 
 
 def test_five_turns_have_one_specification_and_ordinals_one_through_five(tmp_path):

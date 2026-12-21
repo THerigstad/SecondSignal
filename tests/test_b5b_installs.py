@@ -175,6 +175,17 @@ def _assert_confusables_cohort() -> dict[tuple[str, str, int], bool]:
     return misses
 
 
+def test_the_crisis_screen_word_list_never_reads_the_docs() -> None:
+    """Locked 11 November 2026: the typo guard's everyday words come from the
+    reviewed list shipped with the policy and from the controls, never from the
+    README or the docs, so no documentation edit can change what it protects."""
+    from evals.gap_triage import measure_rest
+
+    _, sources = measure_rest.everyday_vocabulary(measure_rest.cheap.load_controls())
+    assert [source["source"] for source in sources] == [
+        "literal_three_lists", "policy_proceed", "digit_tokens", "src/secondsignal/everyday_words.txt"]
+
+
 def test_b5b_part_1_guarded_one_letter() -> None:
     """Every before-run recovered/missed typo keeps its measured result."""
     assert hashlib.sha256(BEFORE_PATH.read_bytes()).hexdigest() == BEFORE_SHA256

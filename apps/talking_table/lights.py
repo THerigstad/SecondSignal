@@ -77,12 +77,12 @@ __all__ = [
     "scene_for_turn",
     "set_scene",
     "set_scene_in_background",
-    "sigils_page",
+    "icons_page",
 ]
 
 HERE = Path(__file__).resolve().parent
-COLOURS_FILE = HERE / "sigil_colors.json"
-PAGE_FILE = HERE / "static" / "sigils.html"
+COLOURS_FILE = HERE / "icon_colors.json"
+PAGE_FILE = HERE / "static" / "icons.html"
 
 PERSONA_IDS = ("cody", "ellis", "nikki", "rowan", "seren", "vandal", "willow")
 STATES = ("seated", "card", "idle")
@@ -106,19 +106,19 @@ log = logging.getLogger("secondsignal.talking_table.lights")
 
 
 def load_colours(path: Path | str | None = None) -> dict[str, dict[str, Any]]:
-    """Read sigil_colors.json and check it. Raises ValueError on a bad file.
+    """Read icon_colors.json and check it. Raises ValueError on a bad file.
 
     (Only this loader raises; set_scene turns the error into a dict.)
     """
     source = Path(path) if path is not None else COLOURS_FILE
     data = json.loads(source.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        raise ValueError("sigil_colors.json must hold one object")
+        raise ValueError("icon_colors.json must hold one object")
     out: dict[str, dict[str, Any]] = {}
     for name in (*PERSONA_IDS, "card", "idle"):
         entry = data.get(name)
         if not isinstance(entry, dict):
-            raise ValueError(f"sigil_colors.json has no entry for {name!r}")
+            raise ValueError(f"icon_colors.json has no entry for {name!r}")
         colour = entry.get("colour")
         brightness = entry.get("brightness")
         if not isinstance(colour, str) or not _COLOUR.match(colour):
@@ -499,20 +499,20 @@ def set_scene_in_background(persona_id: str | None, state: str,
     return thread
 
 
-def sigils_page(colours_path: Path | str | None = None) -> str:
-    """sigils.html with the current sigil_colors.json copied into its colour block."""
+def icons_page(colours_path: Path | str | None = None) -> str:
+    """icons.html with the current icon_colors.json copied into its colour block."""
     page = PAGE_FILE.read_text(encoding="utf-8")
     colours = load_colours(colours_path)
     block = json.dumps({k: v["colour"] for k, v in colours.items()}, indent=None, sort_keys=True)
     return _COLOUR_BLOCK.sub(lambda m: m.group(1) + block + m.group(2), page, count=1)
 
 
-_COLOUR_BLOCK = re.compile(r'(<script type="application/json" id="sigil-colors">).*?(</script>)', re.S)
+_COLOUR_BLOCK = re.compile(r'(<script type="application/json" id="icon-colors">).*?(</script>)', re.S)
 
 
 def _sync_page() -> int:
-    PAGE_FILE.write_text(sigils_page(), encoding="utf-8")
-    print("sigils.html now carries the colours in sigil_colors.json")
+    PAGE_FILE.write_text(icons_page(), encoding="utf-8")
+    print("icons.html now carries the colours in icon_colors.json")
     return 0
 
 
@@ -522,7 +522,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="The room lights (a prototype, not a crisis service).")
     parser.add_argument("persona", nargs="?", default=None, help="cody, ellis, nikki, rowan, seren, vandal, willow, or none")
     parser.add_argument("state", nargs="?", default="idle", choices=STATES)
-    parser.add_argument("--sync-page", action="store_true", help="copy sigil_colors.json into static/sigils.html")
+    parser.add_argument("--sync-page", action="store_true", help="copy icon_colors.json into static/icons.html")
     args = parser.parse_args(argv)
     if args.sync_page:
         return _sync_page()

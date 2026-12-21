@@ -61,7 +61,7 @@ not-reproducible label, plus the tree commit and question data hash.
 This instrument changes no behavior. No result reaches a decision, gate,
 latch, hold, register cap, contraindication, seat, card, house line or release.
 Nothing on the router, safety, harness turn path or Table may import the
-instrument or lexicon pass. The codexes, house block, rules, patterns, latch,
+instrument or lexicon pass. The character files, house block, rules, patterns, latch,
 holds, router, personas, profiles, harness turn path, Table and demo are
 unchanged. The future abstention table in ADR-0030 (Proposed) is not adopted
 here.

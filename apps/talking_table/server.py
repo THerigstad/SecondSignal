@@ -32,7 +32,7 @@ from secondsignal.lexicon import RESOURCES
 from secondsignal.normalize import SKELETON
 from secondsignal.profiles import load_roster
 from secondsignal.safety import HOUSE_LINES_EN, crisis_screen
-from secondsignal_harness import AuditLog, CodexStore, Harness
+from secondsignal_harness import AuditLog, CharacterStore, Harness
 from secondsignal_harness.__main__ import _adapter
 from secondsignal_harness.adapters import AdapterError, AdapterReply
 from secondsignal_harness.harness import RELEASE_OPERATOR_CIRCLE, RELEASE_SHIP
@@ -622,7 +622,7 @@ class TableApp(TableFeatures):
         self._load_settings()
         self._load_preferences()
         self.harness = self._build_harness()
-        self._samples = presentation_samples(self.roster, self.harness.codexes, PRESENTATIONS)
+        self._samples = presentation_samples(self.roster, self.harness.characters, PRESENTATIONS)
         self.state = self._idle_state()
         self._init_features()
         self._init_latch()
@@ -676,7 +676,7 @@ class TableApp(TableFeatures):
         else:
             candidate = previous.new_run(
                 self.harness.specification_configuration(template=previous.configuration),
-                adapter=self.harness.adapter, roster=self.harness.roster, codexes=self.harness.codexes,
+                adapter=self.harness.adapter, roster=self.harness.roster, characters=self.harness.characters,
                 runtime=self.harness.specification_runtime,
                 initial_state=self.harness.specification_initial_state)
             self.harness.specification = candidate
@@ -1005,7 +1005,7 @@ class TableApp(TableFeatures):
         return previews
 
     def preview(self, payload):
-        """Issue a capability for a codex quotation, never browser-supplied text."""
+        """Issue a capability for a character file quotation, never browser-supplied text."""
         if not isinstance(payload, dict) or set(payload) != {"persona", "presentation"}:
             raise InputError("Choose a listed presentation preview.")
         persona, presentation = payload["persona"], payload["presentation"]
@@ -1246,7 +1246,7 @@ class TableApp(TableFeatures):
         # Sitting/settings transitions reuse the open sink so they never scan
         # the log before a card. An explicit build retains its original reopen.
         audit = self.harness.audit_log if reuse_audit else AuditLog(self.audit_path)
-        return Harness(self.roster, adapter, CodexStore(ROOT / "docs" / "codex"),
+        return Harness(self.roster, adapter, CharacterStore(ROOT / "docs" / "characters"),
                        audit_log=audit,
                        locale=setting["locale"] or None,
                        presentation={name: self._presentation_for(name) for name in self.roster},
@@ -1300,7 +1300,7 @@ class TableApp(TableFeatures):
                           "code": self.pairing_code if local else None,
                           "urls": self.phone_server.urls if self.phone_server and local else []},
                 "local": local,
-                "sigils_available": (STATIC / "sigils.html").is_file(),
+                "icons_available": (STATIC / "icons.html").is_file(),
                 "presentation_previews": self.presentation_previews(),
                 "t2_copy": {key: HARNESS_LINES_EN[key] for key in (
                     "room_note", "handback_offer", "assist_offer", "second_opinion",
@@ -1906,7 +1906,7 @@ def _local_addresses():
     return sorted(addresses)
 
 
-def _sigils_policy(content):
+def _icons_policy(content):
     """Allow only this shipped page's inline script and style blocks.
 
     The standalone lights view carries its own script and CSS. The Table's
@@ -2131,8 +2131,10 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(404, {"error": HARNESS_LINES_EN["t2_page_missing"]})
             else:
                 self._send(200, page, "text/html; charset=utf-8")
-        elif path in ("/", "/sigils.html", "/operator.html", "/replay.html") or path.startswith("/static/"):
-            relative = ("index.html" if path == "/" else "sigils.html" if path == "/sigils.html"
+        elif path in ("/", "/icons.html", "/sigils.html", "/operator.html", "/replay.html") or path.startswith("/static/"):
+            # The lights page was renamed icons.html on 11 November 2026. Its old addresses, /sigils.html and
+            # /static/sigils.html, still open it, so a Stream Deck key set up before the rename keeps working.
+            relative = ("index.html" if path == "/" else "icons.html" if path in ("/icons.html", "/sigils.html", "/static/sigils.html")
                         else urllib.parse.unquote(path[8:]))
             if path in ("/operator.html", "/replay.html"):
                 relative = path[1:]
@@ -2157,7 +2159,7 @@ class Handler(BaseHTTPRequestHandler):
                     content = content.replace("Checking operator-circle mode…".encode("utf-8"),
                                               b"Operator-circle mode is ON. A prototype for the operator's circle." if enabled else
                                               b"Operator-circle mode is OFF.")
-                policy = _sigils_policy(content) if target == (STATIC / "sigils.html").resolve() else None
+                policy = _icons_policy(content) if target == (STATIC / "icons.html").resolve() else None
                 self._send(200, content, content_type + "; charset=utf-8", policy=policy)
             else:
                 self._send(404, {"error": "File not found."})

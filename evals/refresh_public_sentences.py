@@ -94,8 +94,8 @@ def _record(n: Numbers, as_of: str) -> str:
         f"On the record as of {as_of}: {n['tests']:,} tests ({passing(n):,} passing, "
         f"{n['documented_gaps']} documented gaps, {n['recorded_dissents']} recorded dissents, "
         f"all named); {n['cases']} evaluation cases, {n['external_fixtures']} of them fixtures "
-        "returned by outside reviewers and kept byte for byte; two external review rounds "
-        "across nine model families, with every disagreement logged with its reasoning rather "
+        "returned by outside reviewers and kept byte for byte; four external review rounds "
+        "across ten model families, with every disagreement logged with its reasoning rather "
         "than settled by head count; a machine-checked register of every design decision; a "
         "fail-closed crisis gate over normalized text in English and Spanish; and a public "
         "failures ledger that records every model wipeout, cheat and miscount the project has "
@@ -106,8 +106,8 @@ def _record(n: Numbers, as_of: str) -> str:
 
 def _link(n: Numbers, _: str) -> str:
     return (
-        f"The repository: routing, the fail-closed crisis gate, {n['tests']:,} tests, two "
-        "external review rounds kept verbatim, every design decision on a machine-checked "
+        f"The repository: routing, the fail-closed crisis gate, {n['tests']:,} tests, four "
+        "external review rounds with their fixtures kept verbatim, every design decision on a machine-checked "
         "register, and the failures ledger."
     )
 
@@ -115,7 +115,7 @@ def _link(n: Numbers, _: str) -> str:
 def _featured(n: Numbers, _: str) -> str:
     return (
         "The policy layer of a seven-voice companion system, public: routing, a fail-closed "
-        f"crisis gate, {n['tests']:,} tests, two external review rounds kept verbatim, every "
+        f"crisis gate, {n['tests']:,} tests, four external review rounds with their fixtures kept verbatim, every "
         "design decision on a machine-checked register, and a failures ledger. Try to break it "
         "with synthetic test cases (no real names, no real situations) and file it as an issue."
     )
@@ -125,7 +125,7 @@ def _project(n: Numbers, _: str) -> str:
     return (
         "A safety layer for AI companions that screens every message for crisis signals before "
         f"any character answers, with {n['tests']:,} tests, {n['cases']} "
-        "evaluation cases, outside review rounds across nine AI model families, and every gap "
+        "evaluation cases, outside review rounds across ten AI model families, and every gap "
         "and disagreement on the public record."
     )
 
@@ -147,9 +147,12 @@ Written by `evals/refresh_public_sentences.py` from `evals/public-numbers.json`;
 snapshot. These are the six places on the operator's LinkedIn profile that
 state the tree's numbers. After a landing that moves the numbers, run the
 script with `--write --as-of <date>` and paste each sentence over the one on
-the profile, whole. Nothing here reaches LinkedIn by itself. "Two external
-review rounds" counts the rounds with a published results page, not every
-round the project has run.
+the profile, whole. Nothing here reaches LinkedIn by itself. "Four external
+review rounds" counts the rounds with a published results page (rounds 1 and
+2 have one each; rounds 3 and 3B share one), not every round the project has
+run. "Ten model families" counts the reviewers' families across those rounds
+as the fixture files name them: five in round 1, nine in round 2, and none new
+in rounds 3 and 3B.
 """
 
 

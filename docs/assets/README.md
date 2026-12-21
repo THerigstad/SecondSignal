@@ -64,16 +64,16 @@ the reason it was looked at.
   uploads under one megabyte and the PNG is over it; the JPEG is the same
   picture re-encoded and is not committed, so the committed PNG remains the
   record of what was composed.
-- **The twelve sigils**, `sigil-the-house.png` and the eleven `sigil-*.png`
+- **The twelve icons**, `icon-the-house.png` and the eleven `icon-*.png`
   files beside it. One plain mark each for the house, the seven characters,
-  the Security Division and its three characters, all in the same hand: one
+  the narrators and their three characters, all in the same hand: one
   thick, even black line on white, with no text inside any of them. On
   1 November 2026 five image models each drew all twelve on one sheet from
   the same written brief, pasted word for word into each: Gemini, ChatGPT,
-  Grok, Qwen and Vibe. The operator then chose every sigil by eye, one tile
+  Grok, Qwen and Vibe. The operator then chose every icon by eye, one tile
   per character from the five sheets. The house and Ellis were drawn by
   Vibe; Nikki and Cody by Qwen; Seren by Gemini; Rowan by Grok; Willow, the
-  Security Division, Orrin, Aya and J.R. by ChatGPT; and Vandal by
+  narrators' shared mark, Orrin, Aya and J.R. by ChatGPT; and Vandal by
   ChatGPT's first run, which stalled after its top four tiles and was kept
   as data. The brief is in the prompts file verbatim, with each tile's own
   line beside its file; the five sheets and the tiles that were not chosen
@@ -93,7 +93,7 @@ small text on ivory.
 ## License
 
 The images in this directory, like the character documents under
-[`docs/codex/`](../codex/), are licensed under Creative Commons
+[`docs/characters/`](../characters/), are licensed under Creative Commons
 Attribution-NonCommercial-NoDerivatives 4.0 International
 ([`LICENSE-CONTENT`](../../LICENSE-CONTENT)), not under the MIT license
 that covers the code. The characters and their pictures are the operator's;

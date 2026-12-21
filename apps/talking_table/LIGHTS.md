@@ -8,13 +8,15 @@ The lights take the colour of whoever the house seats, white for the crisis card
 
 Stream Deck: give each key the Website action with one of these addresses, replacing TABLE with the address the Talking Table shows when it starts.
 
-- Cody: `http://TABLE/sigils.html?ask=cody`
-- Ellis: `http://TABLE/sigils.html?ask=ellis`
-- Nikki: `http://TABLE/sigils.html?ask=nikki`
-- Rowan: `http://TABLE/sigils.html?ask=rowan`
-- Seren: `http://TABLE/sigils.html?ask=seren`
-- Vandal: `http://TABLE/sigils.html?ask=vandal`
-- Willow: `http://TABLE/sigils.html?ask=willow`
+- Cody: `http://TABLE/icons.html?ask=cody`
+- Ellis: `http://TABLE/icons.html?ask=ellis`
+- Nikki: `http://TABLE/icons.html?ask=nikki`
+- Rowan: `http://TABLE/icons.html?ask=rowan`
+- Seren: `http://TABLE/icons.html?ask=seren`
+- Vandal: `http://TABLE/icons.html?ask=vandal`
+- Willow: `http://TABLE/icons.html?ask=willow`
+
+Keys set up before 11 November 2026 use `sigils.html` in place of `icons.html`; those addresses still work.
 
 Each press of a Website key opens a new browser tab, so tabs stack up over a session; close them now and then, or use one tab the deck re-uses if the deck software offers it.
 
@@ -22,7 +24,7 @@ Keep the deck's **GET request in background** option OFF for these keys: the pag
 
 There is no Govee plugin on the deck for SecondSignal, because it would set colours behind the policy and could show a character colour during the crisis card.
 
-Each key sends "Could I talk to NAME?" as an ordinary message; the house decides who sits. The colours live in `sigil_colors.json`; after changing them, run `python apps/talking_table/lights.py --sync-page` so the phone page matches.
+Each key sends "Could I talk to NAME?" as an ordinary message; the house decides who sits. The colours live in `icon_colors.json`; after changing them, run `python apps/talking_table/lights.py --sync-page` so the phone page matches.
 
 This is a prototype for the operator and adults the operator knows. It is not a crisis service.
 

@@ -77,6 +77,6 @@ new records landed.
 
 New readers: ADR-0010 (the crisis screen is a floor and fails closed),
 ADR-0015 (the two-tier latch), ADR-0016 (seat versus hold), ADR-0018
-(normalize before every lexicon). Then ADR-0014 and the Security Division
+(normalize before every lexicon). Then ADR-0014 and the narrators'
 records that hang from it (ADR-0019, ADR-0020, ADR-0022, ADR-0023), all of
 which are Proposed and say so.

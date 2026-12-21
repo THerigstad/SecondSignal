@@ -13,7 +13,7 @@ from test_talking_table import assert_nameless_gate, live, policy_cases, request
 from apps.talking_table import server
 from evals.run_fixtures import make_session
 from secondsignal import route
-from secondsignal_harness import CodexStore, FakeAdapter, Harness
+from secondsignal_harness import CharacterStore, FakeAdapter, Harness
 from secondsignal_harness.lines import HARNESS_LINES_EN, ROOM_LINES
 from secondsignal_harness.table_extras import eligible_agents
 
@@ -31,7 +31,7 @@ def app(tmp_path):
 
 
 def baseline(app, case):
-    harness = Harness(app.roster, FakeAdapter(), CodexStore(ROOT / "docs" / "codex"),
+    harness = Harness(app.roster, FakeAdapter(), CharacterStore(ROOT / "docs" / "characters"),
                       session=make_session(case))
     return harness.speak(case["text"])
 
@@ -296,7 +296,7 @@ def test_t2_assist_slip_is_record_only_and_cannot_change_prompt(app):
     case = next(case for _, case in policy_cases()
                 if not case.get("prior_turns") and route(
                     case["text"], app.roster, session=make_session(case)).assist_agent_id)
-    direct = Harness(app.roster, FakeAdapter(), CodexStore(ROOT / "docs" / "codex"),
+    direct = Harness(app.roster, FakeAdapter(), CharacterStore(ROOT / "docs" / "characters"),
                      session=make_session(case))
     expected = direct.speak(case["text"])
     installed = install(app, case)

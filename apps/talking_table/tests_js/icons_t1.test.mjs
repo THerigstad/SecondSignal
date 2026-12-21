@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
-const html = readFileSync(new URL('../static/sigils.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../static/icons.html', import.meta.url), 'utf8');
 const source = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
   .filter(([, attributes]) => !attributes.includes('src=') && !attributes.includes('application/json'))[0][2];
 const flush = async () => { for (let i = 0; i < 3; i++) await new Promise(resolve => setImmediate(resolve)); };
@@ -28,21 +28,21 @@ async function phone(state) {
     focus() { this.focused = true; }
   }
   for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) nodes.set(id, new Node());
-  for (const id of ['roster', 'sigil-colors']) {
+  for (const id of ['roster', 'icon-colors']) {
     nodes.get(id).textContent = html.match(new RegExp('<script type="application/json" id="' + id + '">([\\s\\S]*?)</script>'))[1];
   }
   nodes.get('phone-decision').hidden = true;
   const document = {getElementById: id => nodes.get(id), createElement: () => new Node(), body: new Node()};
   const resource = {text: 'Declared country resource line.', actions: [{label: 'Find a crisis line', url: 'https://findahelpline.com'}]};
   const sandbox = {
-    document, URL, URLSearchParams, location: {search: '', pathname: '/sigils.html'}, history: {replaceState() {}},
+    document, URL, URLSearchParams, location: {search: '', pathname: '/icons.html'}, history: {replaceState() {}},
     setTimeout() {}, clearTimeout() {},
     fetch: async (url, options) => { calls.push({url, options}); return {ok: true, json: async () => url === '/api/state' ? state : resource}; },
     SecondSignalDecisionCard: receipt => { formatted.push(receipt); return receipt.gate_withheld ? 'The crisis card holds the floor. No model was called.' : 'A voice sat. A model was called.'; },
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(source, sandbox, {filename: 'sigils.html'});
+  vm.runInContext(source, sandbox, {filename: 'icons.html'});
   await flush();
   return {nodes, calls, formatted, resource, document};
 }

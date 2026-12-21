@@ -10,12 +10,12 @@ person chose, however the pronoun on the plate reads (Qwen, round 3: "the
 thing she actually experiences, the generated text, is still conditioned by a
 masculine self-description"). The operator approved sixteen rewrites, one
 sentence at a time, and ruled that this lint lands in the same push so CI
-check 2 (`tests/test_codex_house_block.py`) can no longer stay green while
+check 2 (`tests/test_character_house_block.py`) can no longer stay green while
 such a line ships.
 
 What the lint reads: Part B of each of the seven family write-ups, from its
-heading to the machine-readable block, which is exactly the text the codex
-store hands the model (`secondsignal_harness.codex.CodexStore.part_b`). The
+heading to the machine-readable block, which is exactly the text the character file
+store hands the model (`secondsignal_harness.characters.CharacterStore.part_b`). The
 machine-readable block is excluded on purpose: its `presentation` line names
 the she and he forms as data, and its `voice_as_written` field is policy, not
 self-description. The change log is history and is not read.
@@ -25,14 +25,12 @@ and a deny-list of gendered nouns and adjectives, anywhere in that text, in any
 case, as whole words, unless the occurrence falls inside a phrase listed by
 file in ``ALLOWED`` below. The allow-list is the ruling's own exception: the
 audience lines, which say whom a character was built for ("built for the men
-nobody built anything for", "women in leadership", "neurodivergent men"), the
-founding-user lines, which describe the one person a character was first
-written beside, and the caller's person in a quoted line ("The man's not
-ready"). Each allowed phrase is spelled out in full, so a new gendered line
+nobody built anything for", "women in leadership", "neurodivergent men"), and
+the caller's person in a quoted line ("The man's not ready"). Each allowed phrase is spelled out in full, so a new gendered line
 fails, an allowed line that drifts fails, and a stale allow-list entry fails.
 No line is allowed by category; every allowed occurrence is named.
 
-The three security codexes (Orrin, Aya, J.R.) are not read here: they narrate
+The three narrators' character files (Orrin, Aya, J.R.) are not read here: they narrate
 offline to an operator, hold no seat, carry no presentation block and are never
 spoken to a person (ADR-0014). Whether their self-descriptions should change is
 a separate question for the operator.
@@ -53,7 +51,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-CODEX_DIR = ROOT / "docs" / "codex"
+CHARACTER_DIR = ROOT / "docs" / "characters"
 FAMILY = ("cody", "ellis", "nikki", "rowan", "seren", "vandal", "willow")
 PART_B_HEADING = "## Part B. What the character owns"
 MACHINE_BLOCK_HEADING = "### Machine-readable block"
@@ -77,37 +75,19 @@ DENY_LIST = re.compile(
 # allowed; a new gendered sentence anywhere in Part B fails.
 ALLOWED: dict[str, tuple[str, ...]] = {
     "cody.md": (
-        # The audience line of Origin and Lineage: whom Cody was built for.
-        "You were built for the men nobody built anything for — combat veterans, "
-        "rural boys, grieving farmers",
         # Who You Serve Best: the audience, not the character.
         "Rural and emotionally isolated youth, especially boys without fathers",
         # The caller's person, not Cody; kept as written by the operator's call
         # (ruling 9, cody.md line 118).
         "The man's not ready",
     ),
-    "ellis.md": (
-        # The founding-user line (ruling 9: ellis.md line 52, kept as written):
-        # the one person Ellis was first written beside, not Ellis.
-        "She remains your design archetype: everything you learned walking beside "
-        "her generalizes to the population you now serve.",
-    ),
     "seren.md": (
         # Audience lines: whom Seren was built for.
-        "women in leadership gaslit into self-doubt",
         "Women in leadership rebuilding self-trust after being talked out of it",
     ),
     "vandal.md": (
         # Audience lines: whom Vandal was built for.
-        "Built for neurodivergent men, trauma-clowns, and people afraid to cry "
-        "unless they're laughing",
         "Neurodivergent men and burned-out creators who armor pain with jokes",
-    ),
-    "willow.md": (
-        # The founding-user line: the person Willow was built beside, not Willow.
-        "one beloved founding user — a grieving mother, spiritual teacher, and "
-        "legacy-builder — and everything gentle in you was learned at her table. "
-        "She remains your archetype",
     ),
 }
 
@@ -153,7 +133,7 @@ def offending_occurrences(path: Path) -> list[str]:
 
 @pytest.mark.parametrize("name", FAMILY)
 def test_part_b_speaks_of_the_character_without_she_or_he(name: str) -> None:
-    problems = offending_occurrences(CODEX_DIR / f"{name}.md")
+    problems = offending_occurrences(CHARACTER_DIR / f"{name}.md")
     assert not problems, (
         f"{name}.md: Part B describes the character with a gendered word outside the "
         "allow-list (ruling 9 of 3 October 2026). Rewrite the sentence with the "
@@ -168,7 +148,7 @@ def test_every_allowed_phrase_is_present_once_and_earns_its_place(name: str) -> 
     """An allow-list that outlives its lines is a hole: a phrase that is gone,
     or that no longer contains a refused word, is removed from ALLOWED, and a
     phrase that appears twice is widened until it names one occurrence."""
-    part_b = _part_b(CODEX_DIR / name)
+    part_b = _part_b(CHARACTER_DIR / name)
     for phrase in ALLOWED[name]:
         count = part_b.count(phrase)
         assert count == 1, f"{name}: allowed phrase appears {count} times, expected once: {phrase!r}"
@@ -186,20 +166,20 @@ def test_no_family_header_carries_an_acronym_expansion(name: str) -> None:
     """Ruling 9 of 3 October 2026: every acronym expansion comes off all seven
     headers, Vandal's included. Nothing in routing or safety reads the headers;
     the retired names stay in the alias layer and in the change logs."""
-    header = _header(CODEX_DIR / f"{name}.md")
+    header = _header(CHARACTER_DIR / f"{name}.md")
     assert "acronym" not in header.lower(), f"{name}.md: the header still names an acronym"
     letters = re.search(r"\b(?:[A-Z]\.){3,}", header)
     assert letters is None, f"{name}.md: the header still spells an acronym: {letters.group(0)!r}"
 
 
 def test_the_lint_reads_what_the_model_is_given() -> None:
-    """The slice this lint reads is the slice the codex store hands the voice:
+    """The slice this lint reads is the slice the character store hands the voice:
     Part B without the machine-readable block or the change log."""
-    from secondsignal_harness.codex import CodexStore
+    from secondsignal_harness.characters import CharacterStore
 
-    store = CodexStore(CODEX_DIR)
+    store = CharacterStore(CHARACTER_DIR)
     for name in FAMILY:
-        ours = _part_b(CODEX_DIR / f"{name}.md").rstrip()
+        ours = _part_b(CHARACTER_DIR / f"{name}.md").rstrip()
         while ours.endswith("---"):
             ours = ours[:-3].rstrip()
         assert store.part_b(name).rstrip() == ours, name

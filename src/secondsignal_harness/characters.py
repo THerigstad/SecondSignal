@@ -1,7 +1,7 @@
-"""The codex store: the system text a persona is spoken from, byte for byte.
+"""The character store: the system text a persona is spoken from, byte for byte.
 
-A codex (``docs/codex/<id>.md``) has Part A, the house block, identical in
-every codex; Part B, the character's own text; a machine-readable block that
+A character file (``docs/characters/<id>.md``) has Part A, the house block, identical in
+every character file; Part B, the character's own text; a machine-readable block that
 mirrors the profile the router reads; and a change log. The model is given
 Part A and Part B exactly as written and nothing after them (ADR-0029 (Proposed)
 (Proposed), rule 3). The machine-readable block is data for a test, not
@@ -19,23 +19,23 @@ MACHINE_BLOCK_HEADING = "### Machine-readable block"
 CHANGE_LOG_HEADING = "## Change log"
 
 
-def default_codex_dir() -> Path:
-    """``docs/codex`` of the repository this package was imported from, when present."""
+def default_character_dir() -> Path:
+    """``docs/characters`` of the repository this package was imported from, when present."""
     here = Path(__file__).resolve()
     for parent in here.parents:
-        candidate = parent / "docs" / "codex"
+        candidate = parent / "docs" / "characters"
         if (candidate / "house-block.md").exists():
             return candidate
     raise FileNotFoundError(
-        "no docs/codex directory above this package; pass CodexStore(directory) explicitly"
+        "no docs/characters directory above this package; pass CharacterStore(directory) explicitly"
     )
 
 
-class CodexStore:
-    """Reads codexes from one directory and cuts them to what a voice is given."""
+class CharacterStore:
+    """Reads character files from one directory and cuts them to what a voice is given."""
 
     def __init__(self, directory: Path | str | None = None) -> None:
-        self.directory = Path(directory) if directory is not None else default_codex_dir()
+        self.directory = Path(directory) if directory is not None else default_character_dir()
         if not (self.directory / "house-block.md").exists():
             raise FileNotFoundError(f"{self.directory} holds no house-block.md")
         self._raw: dict[str, str] = {}
@@ -43,7 +43,7 @@ class CodexStore:
     def path(self, agent_id: str) -> Path:
         candidate = self.directory / f"{agent_id}.md"
         if not candidate.exists():
-            raise FileNotFoundError(f"no codex for {agent_id!r} in {self.directory}")
+            raise FileNotFoundError(f"no character file for {agent_id!r} in {self.directory}")
         return candidate
 
     def raw(self, agent_id: str) -> str:
@@ -56,9 +56,9 @@ class CodexStore:
         text = self.raw(agent_id)
         start = text.find(PART_A_HEADING)
         if start < 0:
-            raise ValueError(f"{agent_id}: codex has no Part A heading")
+            raise ValueError(f"{agent_id}: character file has no Part A heading")
         if PART_B_HEADING not in text:
-            raise ValueError(f"{agent_id}: codex has no Part B heading")
+            raise ValueError(f"{agent_id}: character file has no Part B heading")
         end = text.find(CHANGE_LOG_HEADING, start)
         body = text[start:] if end < 0 else text[start:end]
         machine = body.find(MACHINE_BLOCK_HEADING)
@@ -71,7 +71,7 @@ class CodexStore:
         return body + "\n"
 
     def part_a(self, agent_id: str) -> str:
-        """The house block as this codex carries it (a test holds it equal across codexes)."""
+        """The house block as this character file carries it (a test holds it equal across character files)."""
         body = self.system_text(agent_id)
         cut = body.find(PART_B_HEADING)
         head = body[:cut].rstrip()
@@ -85,8 +85,8 @@ class CodexStore:
         return body[cut:]
 
     def digest(self, agent_id: str) -> str:
-        """SHA-256 of the system text, for the audit row (which codex edition spoke)."""
+        """SHA-256 of the system text, for the audit row (which character file edition spoke)."""
         return hashlib.sha256(self.system_text(agent_id).encode("utf-8")).hexdigest()
 
 
-__all__ = ["CodexStore", "default_codex_dir"]
+__all__ = ["CharacterStore", "default_character_dir"]

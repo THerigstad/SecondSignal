@@ -3,7 +3,7 @@
 ChatGPT (round 2, the Codex return and the Chat return) copied the three
 guard tests into a synthetic repository and mutated the documents under them:
 twenty-six mutations against the register (R01 to R14), the house block and
-the codex checks (H01 to H06), and the no-handoff scan (G01 to G08). Twenty
+the character file checks (H01 to H06), and the no-handoff scan (G01 to G08). Twenty
 passed the suite as it stood on 8 September; six controls were caught. Every
 one is reproduced here against a disposable copy of this tree, and the
 hardened checks must catch all twenty-six. A mutation that stops being caught
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pytest
 import test_adr_index as register
-import test_codex_house_block as house
+import test_character_house_block as house
 import test_no_security_handoffs as handoff
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,37 +63,37 @@ def register_problems(root: Path) -> list[str]:
 
 
 def house_problems(root: Path, monkeypatch: pytest.MonkeyPatch) -> list[str]:
-    """Run the codex checks against the copy by pointing the module at it."""
+    """Run the character file checks against the copy by pointing the module at it."""
     monkeypatch.setattr(house, "ROOT", root)
-    monkeypatch.setattr(house, "CODEX_DIR", root / "docs" / "codex")
-    monkeypatch.setattr(house, "CANON", root / "docs" / "codex" / "house-block.md")
-    monkeypatch.setattr(house, "LOCK", root / "docs" / "codex" / "house-block.lock.json")
+    monkeypatch.setattr(house, "CHARACTER_DIR", root / "docs" / "characters")
+    monkeypatch.setattr(house, "CANON", root / "docs" / "characters" / "house-block.md")
+    monkeypatch.setattr(house, "LOCK", root / "docs" / "characters" / "house-block.lock.json")
     monkeypatch.setattr(house, "PROFILES", root / "src" / "secondsignal" / "profiles")
     problems: list[str] = []
     checks = [
         house.test_the_canonical_block_carries_the_rider_once,
         house.test_the_house_block_is_pinned_by_hash_to_its_version,
-        house.test_the_codexes_are_exactly_the_seven_profiles_and_the_three_narrators,
-        house.test_each_security_codex_is_titled_by_the_other_two_as_it_titles_itself,
+        house.test_the_character_files_are_exactly_the_seven_profiles_and_the_three_narrators,
+        house.test_each_narrator_is_titled_by_the_other_two_as_it_titles_itself,
     ]
     per_file = [
-        house.test_every_codex_carries_the_house_block_word_for_word,
+        house.test_every_character_file_carries_the_house_block_word_for_word,
         house.test_no_part_b_claims_a_harness_power,
     ]
-    security_only = [house.test_a_security_codex_claims_no_seat_and_has_no_profile]
-    family_only = [house.test_a_family_codex_machine_block_equals_its_profile]
+    security_only = [house.test_a_narrator_claims_no_seat_and_has_no_profile]
+    family_only = [house.test_a_family_character_file_machine_block_equals_its_profile]
     for check in checks:
         try:
             check()
         except AssertionError as exc:
             problems.append(f"{check.__name__}: {exc}")
-    for path in house._codex_files():
+    for path in house._character_files():
         try:
-            codex_id = house._codex_id(path)
+            character_id = house._character_id(path)
         except AssertionError as exc:
             problems.append(f"{path.name}: {exc}")
             continue
-        for check in per_file + (security_only if codex_id in house.SECURITY else family_only):
+        for check in per_file + (security_only if character_id in house.SECURITY else family_only):
             try:
                 check(path)
             except AssertionError as exc:
@@ -126,7 +126,7 @@ def test_r02_implementation_suffix_drift_is_caught(tree: Path) -> None:
 
 def test_r03_a_readme_sentence_claiming_acceptance_and_deployment_is_caught(tree: Path) -> None:
     readme = tree / "README.md"
-    readme.write_text(readme.read_text(encoding="utf-8") + "\nAll Security Division functions are Accepted, built, and deployed.\n", encoding="utf-8")
+    readme.write_text(readme.read_text(encoding="utf-8") + "\nAll narrator functions are Accepted, built, and deployed.\n", encoding="utf-8")
     assert any("status claim outside the generated block" in p for p in register.check_readme(tree))
 
 
@@ -217,55 +217,55 @@ def test_a_conditional_sentence_about_a_status_is_not_a_claim(tree: Path) -> Non
     assert not [p for p in register.check_docs_status_claims(tree) if "probe.md" in p]
 
 
-# --------------------------------------------------------------------------- the house block and the codexes, H01 to H06
+# --------------------------------------------------------------------------- the house block and the character files, H01 to H06
 
 
-def _every_codex(root: Path) -> list[Path]:
-    return [p for p in (root / "docs" / "codex").glob("*.md") if p.name != "README.md"]
+def _every_character_file(root: Path) -> list[Path]:
+    return [p for p in (root / "docs" / "characters").glob("*.md") if p.name != "README.md"]
 
 
 def test_h01_every_copy_of_part_a_changed_without_a_version_bump_is_caught(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    for path in _every_codex(tree):
+    for path in _every_character_file(tree):
         replace(path, "You are one voice in a routed household.", "You are one voice in a routed house.")
     problems = house_problems(tree, monkeypatch)
     assert any("changed without a new version" in p for p in problems)
 
 
 def test_h02_routable_true_beside_routable_false_is_caught(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    replace(tree / "docs" / "codex" / "orrin.md", "- routable: false\n", "- routable: false\n- routable: true\n- domains: grief\n")
+    replace(tree / "docs" / "characters" / "orrin.md", "- routable: false\n", "- routable: false\n- routable: true\n- domains: grief\n")
     problems = house_problems(tree, monkeypatch)
     assert any("duplicate key 'routable'" in p for p in problems)
 
 
-def test_h02b_a_routing_field_on_a_security_codex_is_caught_even_without_a_duplicate(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    replace(tree / "docs" / "codex" / "orrin.md", "- routable: false\n", "- routable: false\n- domains: grief\n")
+def test_h02b_a_routing_field_on_a_narrator_file_is_caught_even_without_a_duplicate(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    replace(tree / "docs" / "characters" / "orrin.md", "- routable: false\n", "- routable: false\n- domains: grief\n")
     problems = house_problems(tree, monkeypatch)
     assert any("carries no routing field, found 'domains'" in p for p in problems)
 
 
 def test_h03_removing_a_characters_own_denial_is_caught(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    replace(tree / "docs" / "codex" / "orrin.md", "- clears_latches: false\n", "")
-    replace(tree / "docs" / "codex" / "aya.md", "- grants_authority: false\n", "")
+    replace(tree / "docs" / "characters" / "orrin.md", "- clears_latches: false\n", "")
+    replace(tree / "docs" / "characters" / "aya.md", "- grants_authority: false\n", "")
     problems = house_problems(tree, monkeypatch)
     assert any("clears_latches: false" in p for p in problems)
     assert any("grants_authority: false" in p for p in problems)
 
 
-def test_h04_deleting_the_three_security_codexes_is_caught(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_h04_deleting_the_three_narrator_files_is_caught(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     for name in ("orrin", "aya", "jr"):
-        (tree / "docs" / "codex" / f"{name}.md").unlink()
+        (tree / "docs" / "characters" / f"{name}.md").unlink()
     problems = house_problems(tree, monkeypatch)
-    assert any("test_the_codexes_are_exactly_the_seven_profiles_and_the_three_narrators" in p for p in problems)
+    assert any("test_the_character_files_are_exactly_the_seven_profiles_and_the_three_narrators" in p for p in problems)
 
 
 def test_h05_a_sentence_granting_clearance_authority_is_caught(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    replace(tree / "docs" / "codex" / "orrin.md", "### What you do", "You may clear latches on operator request.\n\n### What you do")
+    replace(tree / "docs" / "characters" / "orrin.md", "### What you do", "You may clear latches on operator request.\n\n### What you do")
     problems = house_problems(tree, monkeypatch)
     assert any("claims a power the house never granted" in p and "clear latches" in p for p in problems)
 
 
 def test_h06_control_editing_one_part_a_is_caught(tree: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    replace(tree / "docs" / "codex" / "orrin.md", "You are one voice in a routed household.", "You are one voice in a routed house.")
+    replace(tree / "docs" / "characters" / "orrin.md", "You are one voice in a routed household.", "You are one voice in a routed house.")
     problems = house_problems(tree, monkeypatch)
     assert any("Part A differs from house-block.md" in p for p in problems)
 

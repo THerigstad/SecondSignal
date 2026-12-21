@@ -28,7 +28,7 @@ from secondsignal.safety import CRISIS_CARD
 
 from .adapters import DEFAULT_TIMEOUT_SECONDS, AdapterReply, ModelAdapter
 from .audit_log import canonical_row
-from .codex import CodexStore
+from .characters import CharacterStore
 from .configuration import _CREDENTIAL, adapter_identity, safe_identifier
 from .event_log import (
     MaterialChangeLog,
@@ -78,7 +78,7 @@ _EVIDENCE = (
     ("src/secondsignal/router.py", "src/secondsignal_harness/table_extras.py", "apps/talking_table/server.py"),
     ("src/secondsignal_harness/harness.py", "src/secondsignal/safety.py", "apps/talking_table/t3.py"),
     ("src/secondsignal_harness/adapters.py", "src/secondsignal_harness/harness.py"),
-    ("src/secondsignal_harness/codex.py", "src/secondsignal_harness/prompt.py", "src/secondsignal/profiles.py"),
+    ("src/secondsignal_harness/characters.py", "src/secondsignal_harness/prompt.py", "src/secondsignal/profiles.py"),
     ("src/secondsignal_harness/adapters.py", "src/secondsignal_harness/harness.py"),
     ("src/secondsignal/safety.py", "src/secondsignal/router.py", "apps/talking_table/t3.py", "apps/talking_table/server.py"),
     ("src/secondsignal/jr.py", "src/secondsignal_harness/audit_log.py", "src/secondsignal_harness/spec.py",
@@ -187,19 +187,19 @@ def validate_specification(document: Mapping[str, Any]) -> None:
 
 
 @lru_cache(maxsize=32)
-def _governing_files(codex_directory: str) -> dict[str, str]:
-    """Release inputs are captured once per loaded codex store location.
+def _governing_files(character_directory: str) -> dict[str, str]:
+    """Release inputs are captured once per loaded character store location.
 
     These files are not runtime-editable. Reuse keeps a quiet sitting boundary
     from scanning files before a crisis card. A new process reads the release
     again; custom stores hash only files they actually contain.
     """
-    codex = Path(codex_directory)
+    directory = Path(character_directory)
     files: list[tuple[str, Path]] = []
-    files.extend(("docs/codex/" + path.name, path) for path in sorted(codex.glob("*.md")))
-    lock = codex / "house-block.lock.json"
+    files.extend(("docs/characters/" + path.name, path) for path in sorted(directory.glob("*.md")))
+    lock = directory / "house-block.lock.json"
     if lock.exists():
-        files.append(("docs/codex/house-block.lock.json", lock))
+        files.append(("docs/characters/house-block.lock.json", lock))
     files.extend(("src/secondsignal/packs/" + path.name, path) for path in sorted(PACK_DIR.glob("*.json")))
     files.extend(("src/secondsignal/profiles/" + path.name, path)
                  for path in sorted(DEFAULT_PROFILE_DIR.glob("*.json")))
@@ -486,7 +486,7 @@ class HarnessSpecification:
     """Five records for one sitting, with side-effect-free staging and explicit commit."""
 
     def __init__(self, configuration: Mapping[str, Any], *, adapter: ModelAdapter,
-                 roster: Mapping[str, AgentProfile], codexes: CodexStore,
+                 roster: Mapping[str, AgentProfile], characters: CharacterStore,
                  runtime: Mapping[str, Any] | None = None,
                  initial_state: Mapping[str, Any] | None = None,
                  audit_path: Path | str | None = None) -> None:
@@ -517,7 +517,7 @@ class HarnessSpecification:
             "active_configuration": {"components": copy.deepcopy(components), "controls": {}},
             "records": {
                 "release": {"components": copy.deepcopy(components),
-                            "governing_files": dict(_governing_files(str(codexes.directory.resolve()))),
+                            "governing_files": dict(_governing_files(str(characters.directory.resolve()))),
                             "loaded_roster_source_hashes": {name: profile.source_hash or None
                                                             for name, profile in sorted(roster.items())}},
                 "declared_changeable": _declared_changeable(),
@@ -559,10 +559,10 @@ class HarnessSpecification:
         return result
 
     def new_run(self, configuration: Mapping[str, Any], *, adapter: ModelAdapter,
-                roster: Mapping[str, AgentProfile], codexes: CodexStore,
+                roster: Mapping[str, AgentProfile], characters: CharacterStore,
                 runtime: Mapping[str, Any] | None = None,
                 initial_state: Mapping[str, Any] | None = None) -> HarnessSpecification:
-        result = HarnessSpecification(configuration, adapter=adapter, roster=roster, codexes=codexes,
+        result = HarnessSpecification(configuration, adapter=adapter, roster=roster, characters=characters,
                                       runtime=runtime, initial_state=initial_state, audit_path=self.audit_path)
         result._storage = self._storage
         return result

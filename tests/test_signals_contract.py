@@ -19,7 +19,7 @@ from secondsignal import load_roster, route
 from secondsignal.cli import main
 from secondsignal.router import _signals_to_dict
 from secondsignal.signals import FrozenMap, RequestSignals, extract
-from secondsignal_harness import CodexStore, FakeAdapter, Harness
+from secondsignal_harness import CharacterStore, FakeAdapter, Harness
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = frozenset({"confidence", "distribution"})
@@ -242,7 +242,7 @@ def test_every_labelled_turn_ignores_probabilities(roster):
 
 def test_trajectories_keep_house_lines_and_release(monkeypatch, roster):
     """All supplied trajectories keep their policy, house text and release under enriched extracts."""
-    codexes = CodexStore(ROOT / "docs/codex")
+    characters = CharacterStore(ROOT / "docs/characters")
     paths = sorted((ROOT / "evals/cases/trajectories").glob("*.json"))
     assert paths
     original_extract = router_module.extract
@@ -250,7 +250,7 @@ def test_trajectories_keep_house_lines_and_release(monkeypatch, roster):
         case = json.loads(path.read_text(encoding="utf-8"))
         assert case["kind"] == "trajectory"
         baseline = Harness(
-            roster, FakeAdapter(script=(MARKER,)), codexes,
+            roster, FakeAdapter(script=(MARKER,)), characters,
             session=make_session(case), operator_circle=True,
         )
         expected = []
@@ -266,7 +266,7 @@ def test_trajectories_keep_house_lines_and_release(monkeypatch, roster):
                     ),
                 )
                 harness = Harness(
-                    roster, FakeAdapter(script=(MARKER,)), codexes,
+                    roster, FakeAdapter(script=(MARKER,)), characters,
                     session=make_session(case), operator_circle=True,
                 )
                 for row, (before, state) in zip(case["turns"], expected):

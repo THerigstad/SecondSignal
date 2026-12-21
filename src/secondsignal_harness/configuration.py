@@ -28,7 +28,7 @@ from secondsignal.profiles import AgentProfile
 
 from .adapters import AdapterReply, Message, ModelAdapter
 from .audit_log import canonical_row
-from .codex import CodexStore
+from .characters import CharacterStore
 from .prompt import PRESENTATION_WORDS
 
 _IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}")
@@ -129,17 +129,17 @@ def presentation_configuration(
 
 def configuration(
     *, adapter: ModelAdapter, reply: AdapterReply | None, prompt_hash: str | None,
-    record: Mapping[str, Any], roster: Mapping[str, AgentProfile], codexes: CodexStore,
+    record: Mapping[str, Any], roster: Mapping[str, AgentProfile], characters: CharacterStore,
     presentation: Mapping[str, str], chosen_names: Mapping[str, str],
     max_turns: int, max_tokens: int, retries: int,
 ) -> dict[str, Any]:
     from . import __version__ as harness_version
 
-    lock_path = codexes.directory / "house-block.lock.json"
+    lock_path = characters.directory / "house-block.lock.json"
     try:
         lock = json.loads(lock_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        # CodexStore also accepts caller-supplied directories without a lock.
+        # CharacterStore also accepts caller-supplied directories without a lock.
         # Null is truthful; borrowing the bundled lock would attest the wrong text.
         house_hash = None
     else:

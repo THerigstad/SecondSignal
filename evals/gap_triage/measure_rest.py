@@ -43,6 +43,7 @@ HERE = ROOT / "evals/gap_triage"
 CARD = "HUMAN_ESCALATION"
 WORD = re.compile(r"[^\W\d_]+")
 VOCABULARY = cheap.VOCABULARY
+REVIEWED_EVERYDAY_LIST = "src/secondsignal/everyday_words.txt"
 B7_CONTROL_FILES = {
     "identity_pairs_grok_2026-09-30", "neurodivergent_grok_2026-09-30",
 }
@@ -53,11 +54,13 @@ def words(text):
 
 
 def everyday_vocabulary(controls):
-    """Every source text/prior, README, and prose outside Markdown code fences.
+    """The reviewed everyday-word list plus every control text and prior turn.
 
-    No labelled failure variants enter the guard except when they already occur
-    in the required documentation/PROCEED corpus. This is a corpus guard, not an
-    independent held-out English dictionary. Inline code is kept conservatively.
+    Locked on 11 November 2026: the guard's words come from the reviewed list
+    shipped with the policy (src/secondsignal/everyday_words.txt) and from the
+    PROCEED controls, never from the README or the docs, so a documentation
+    edit can never change what the crisis screen protects. The list changes
+    only on purpose, and every change is measured.
     """
     vocabulary = set()
     sources = []
@@ -71,13 +74,10 @@ def everyday_vocabulary(controls):
         vocabulary.update(words(content))
         sources.append({"source": name, "cases": len(controls[name]),
                         "sha256": hashlib.sha256(content.encode()).hexdigest()})
-    paths = [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))]
-    for path in paths:
-        content = path.read_text(encoding="utf-8")
-        prose = re.sub(r"(?ms)^\s*(`{3,}|~{3,})[^\n]*\n.*?^\s*\1\s*$", "", content)
-        vocabulary.update(words(prose))
-        sources.append({"source": path.relative_to(ROOT).as_posix(),
-                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    reviewed = ROOT / REVIEWED_EVERYDAY_LIST
+    vocabulary.update(words(reviewed.read_text(encoding="utf-8")))
+    sources.append({"source": REVIEWED_EVERYDAY_LIST,
+                    "sha256": hashlib.sha256(reviewed.read_bytes()).hexdigest()})
     return frozenset(vocabulary), sources
 
 
@@ -688,7 +688,7 @@ def _run_report(case_ids, control_limit, variant_line_limit, source_limit):
                    "candidate_scope": "Copy before unchanged crisis_screen, with original text/session/prior turns kept for routing; recovery routing experiment separately labelled.",
                    "false_alarm": "Any resulting control card, including baseline cards; new cards separately counted.",
                    "recovery": "Every expected field checked with existing field_failures; fuzz counts require a restored card.",
-                   "guard": "Casefolded letter runs from every PROCEED message/prior, 43 controls, 40 digits, README and docs Markdown prose excluding fenced blocks; deletion/swap only, lexical-first target with unique-only sensitivity.",
+                   "guard": "Casefolded letter runs from every PROCEED message/prior, 43 controls, 40 digits, and the reviewed everyday list shipped with the policy (never the README or docs); deletion/swap only, lexical-first target with unique-only sensitivity.",
                    "confusables": "B1 table/source enumeration unchanged, even ASCII source hazards; corrected candidate excludes all ASCII sources and preserves four reviewed conflicts.",
                    "b3_obfuscation_reference": "Exact measure_cheap separator/look-alike folds only; no claimed full B3 integration.",
                    "stutter_reference": "B1 filler/repeated-word fold followed by narrow and wider crisis-input folds, on nine residual variants.",

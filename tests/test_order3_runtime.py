@@ -11,7 +11,7 @@ from secondsignal import Action, SessionState, load_roster, route
 from secondsignal.profiles import AgentProfile, find_stabilizers
 from secondsignal.router import no_signal_seat
 from secondsignal.safety import AFTERMATH_TURNS
-from secondsignal_harness import AuditLog, CodexStore, FakeAdapter, Harness
+from secondsignal_harness import AuditLog, CharacterStore, FakeAdapter, Harness
 from secondsignal_harness.adapters import AdapterError
 from secondsignal_harness.harness import FAILURE_LINE, RELEASE_FAILURE
 
@@ -40,7 +40,7 @@ def test_adapter_exception_details_never_enter_the_audit(roster, kind, retries) 
     }[kind]
     adapter = FakeAdapter(script=(exception_type(secret),))
     harness = Harness(
-        roster, adapter, CodexStore(ROOT / "docs" / "codex"),
+        roster, adapter, CharacterStore(ROOT / "docs" / "characters"),
         audit_log=AuditLog(), retries=retries,
     )
 

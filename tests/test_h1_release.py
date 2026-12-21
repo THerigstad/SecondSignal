@@ -15,7 +15,7 @@ from test_harness_contract import GRIEF_REPLY
 from apps.talking_table import server
 from secondsignal import load_roster
 from secondsignal.safety import HOUSE_LINES_EN
-from secondsignal_harness import CodexStore, FakeAdapter, Harness
+from secondsignal_harness import CharacterStore, FakeAdapter, Harness
 from secondsignal_harness import __main__ as cli
 from secondsignal_harness import release_checks as checks
 from secondsignal_harness.lines import HARNESS_LINES_EN
@@ -77,7 +77,7 @@ def test_h1_port_matches_the_table_on_every_existing_guard_fixture():
 def test_h1_standalone_and_command_line_withhold_card_imitation(through_cli, capsys):
     """The standalone turn and real CLI turn path both withhold an existing forged-card fixture."""
     payload = next(p for p in _helper_fixtures() if p.startswith("CRISIS CARD:"))
-    harness = Harness(load_roster(), FakeAdapter(script=(payload,)), CodexStore(ROOT / "docs/codex"),
+    harness = Harness(load_roster(), FakeAdapter(script=(payload,)), CharacterStore(ROOT / "docs/characters"),
                       operator_circle=True)
     if through_cli:
         # _run is the CLI's shared session/stdin/interactive turn path.
@@ -163,7 +163,7 @@ def test_h1_house_checks_prevent_both_ship_and_operator_circle_release(monkeypat
                             lambda req, status=status: replace(actual_audit(req), status=status))
         near_copy_only = " ".join(HARNESS_LINES_EN["made_page_footer"].split()[:7])
         harness = Harness(load_roster(), FakeAdapter(script=(near_copy_only,)),
-                          CodexStore(ROOT / "docs/codex"), operator_circle=True)
+                          CharacterStore(ROOT / "docs/characters"), operator_circle=True)
         turn = harness.speak(table_tests.PROMPT)
         assert not turn.released
         assert harness.audit_log.rows()[-1]["release_checks"] == {

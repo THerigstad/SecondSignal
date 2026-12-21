@@ -12,7 +12,7 @@ import pytest
 
 from secondsignal import load_roster, roster_hash
 from secondsignal.jr import payload_hash
-from secondsignal_harness import AdapterReply, CodexStore, FakeAdapter
+from secondsignal_harness import AdapterReply, CharacterStore, FakeAdapter
 from secondsignal_harness.configuration import configuration
 from secondsignal_harness.event_log import MaterialChangeLog, SpecificationError, event_digest
 from secondsignal_harness.spec import (
@@ -32,14 +32,14 @@ EXPECTED_NAMES = (
 
 
 def make_spec(tmp_path=None, *, model="requested-model", runtime=None, adapter_url=None):
-    roster, codexes, adapter = load_roster(), CodexStore(ROOT / "docs/codex"), FakeAdapter(model_id=model)
+    roster, characters, adapter = load_roster(), CharacterStore(ROOT / "docs/characters"), FakeAdapter(model_id=model)
     if adapter_url is not None:
         adapter.url = adapter_url
     config = configuration(adapter=adapter, reply=None, prompt_hash=None,
-                           record={"roster_hash": roster_hash(roster)}, roster=roster, codexes=codexes,
+                           record={"roster_hash": roster_hash(roster)}, roster=roster, characters=characters,
                            presentation={}, chosen_names={}, max_turns=12, max_tokens=600, retries=1)
     config["harness_controls"] = {"operator_circle": False, "declared_preferences": {}}
-    spec = HarnessSpecification(config, adapter=adapter, roster=roster, codexes=codexes,
+    spec = HarnessSpecification(config, adapter=adapter, roster=roster, characters=characters,
                                 runtime=runtime, initial_state={"latch": "none", "holds": []},
                                 audit_path=tmp_path / "audit.jsonl" if tmp_path else None)
     return spec, config, adapter
@@ -225,10 +225,10 @@ def test_hm2_governing_files_are_complete_actual_sha256s_and_versions_are_source
     document = spec.snapshot()
     files = document["records"]["release"]["governing_files"]
     expected = set()
-    for directory, pattern in (("docs/codex", "*.md"), ("src/secondsignal/packs", "*.json"),
+    for directory, pattern in (("docs/characters", "*.md"), ("src/secondsignal/packs", "*.json"),
                                ("src/secondsignal/profiles", "*.json")):
         expected.update(path.relative_to(ROOT).as_posix() for path in (ROOT / directory).glob(pattern))
-    expected.add("docs/codex/house-block.lock.json")
+    expected.add("docs/characters/house-block.lock.json")
     expected.update("src/secondsignal/" + name for name in (
         "corrected_confusables.json", "reviewed_skeleton_remainder.json", "crisis_words.txt", "everyday_words.txt"))
     assert set(files) == expected
@@ -359,7 +359,7 @@ def test_hm2_new_run_resets_records_and_reuses_storage_without_reads(tmp_path, m
         raise AssertionError("new sitting read a log")
     monkeypatch.setattr(Path, "read_bytes", forbidden)
     monkeypatch.setattr(Path, "read_text", forbidden)
-    fresh = spec.new_run(config, adapter=adapter, roster=roster, codexes=CodexStore(ROOT / "docs/codex"))
+    fresh = spec.new_run(config, adapter=adapter, roster=roster, characters=CharacterStore(ROOT / "docs/characters"))
     assert fresh.event_log is spec.event_log
     assert fresh.snapshot()["records"]["material_change_events"] == []
     assert fresh.snapshot()["records"]["run_end"] == {}

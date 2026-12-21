@@ -14,7 +14,7 @@ from apps.talking_table import server
 from apps.talking_table.table_kit import decision_receipt, resources
 from evals.run_fixtures import make_session
 from secondsignal import route
-from secondsignal_harness import AuditLog, CodexStore, FakeAdapter, Harness
+from secondsignal_harness import AuditLog, CharacterStore, FakeAdapter, Harness
 from secondsignal_harness.adapters import AdapterError
 from secondsignal_harness.prompt import LANGUAGE_STYLES, STYLE_VALUES
 
@@ -49,7 +49,7 @@ def selected(app, kind):
 
 def install(app, case, **kwargs):
     adapter = kwargs.pop("adapter", FakeAdapter())
-    harness = Harness(app.roster, adapter, CodexStore(ROOT / "docs" / "codex"),
+    harness = Harness(app.roster, adapter, CharacterStore(ROOT / "docs" / "characters"),
                       audit_log=AuditLog(app.audit_path), session=make_session(case), **kwargs)
     app.reset(harness)
     return harness
@@ -216,7 +216,7 @@ def test_t1_all_view_and_presentation_inputs_keep_labelled_policy_and_house_line
     variants += [{"presentation": value} for value in server.PRESENTATIONS]
     for kind in ("normal", "grief", "dysregulated", "card", "house"):
         case = selected(app, kind)
-        baseline = Harness(app.roster, FakeAdapter(), CodexStore(ROOT / "docs" / "codex"),
+        baseline = Harness(app.roster, FakeAdapter(), CharacterStore(ROOT / "docs" / "characters"),
                            session=make_session(case)).speak(case["text"])
         for settings in variants:
             app.reset()
@@ -358,7 +358,7 @@ def test_t1_normal_receipt_disk_wait_cannot_hold_up_a_card(app, monkeypatch):
 
 
 def test_t1_preview_text_is_verbatim_for_every_character_and_presentation(app):
-    """All 28 text previews quote a shipped codex and absent voice slots expose no voice control."""
+    """All 28 text previews quote a shipped character file and absent voice slots expose no voice control."""
     previews = app.config()["presentation_previews"]
     assert set(previews) == server.PRESENTATIONS
     for personas in previews.values():
@@ -420,7 +420,7 @@ def test_t1_resources_control_does_not_repeat_spoken_aftermath_resource(app):
     """Repeated Resources reads leave the existing spoken-once aftermath sequence unchanged."""
     card = selected(app, "card")["text"]
     normal = selected(app, "normal")["text"]
-    baseline = Harness(app.roster, FakeAdapter(), CodexStore(ROOT / "docs" / "codex"))
+    baseline = Harness(app.roster, FakeAdapter(), CharacterStore(ROOT / "docs" / "characters"))
     for text in (card, normal, normal):
         before = copy.deepcopy(app.harness.session.__dict__)
         for _ in range(3):
