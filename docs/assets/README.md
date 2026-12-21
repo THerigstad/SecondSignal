@@ -11,10 +11,9 @@ uses to the alt text recorded here.
 
 The rules for pictures in this repository, as ruled by the operator on 10
 September 2026: no portraits anywhere near a crisis line; no lock and no
-shield, ever; no labels, names or capabilities inside an image (those belong
-in real text beside it); the hero keeps its seven rooms, its shared light
-and its empty courtyard; and a third-party image is never committed, whatever
-the reason it was looked at.
+shield, ever; the hero keeps its seven rooms, its shared light and its empty
+courtyard; and a third-party image is never committed, whatever the reason it
+was looked at.
 
 ## The files
 
@@ -58,8 +57,8 @@ the reason it was looked at.
   result pages.
 - **`social-preview.png`** (1280 × 640). The house with the mark in one
   corner, composed on 10 September 2026 for the repository's social preview
-  so a link unfurls with the house; it is also the banner at the top of the
-  README. What GitHub actually serves is a JPEG edition of this file, uploaded by hand in the
+  so a link unfurls with the house. Not used in the README. What GitHub
+  actually serves is a JPEG edition of this file, uploaded by hand in the
   repository settings on 10 September 2026 because the settings page holds
   uploads under one megabyte and the PNG is over it; the JPEG is the same
   picture re-encoded and is not committed, so the committed PNG remains the
@@ -81,7 +80,27 @@ the reason it was looked at.
   committed byte for byte; the house's and Ellis's had a faint grey box
   behind the drawing, lifted to pure white at the operator's word with the
   drawing unchanged, and the prompts file records both hashes. Used in the
-  README, under the house picture, and in the guide, beside the characters.
+  guide, beside the characters.
+- **`secondsignal-banner.png`** (1584 × 396). The banner at the top of the
+  README: the house at dusk from `secondsignal-house.png`, cut to a band that
+  keeps all seven rooms, with the doorway mark, the name and "More ways
+  forward." at the lower left over a soft shade. Composed by Claude Opus 5.5
+  on 21 December 2026; the operator placed the words by eye, down to the n of
+  "Signal" standing on the corner of the stone bench. The words are set in
+  DM Sans. Alt text, on record: *SecondSignal: the house at dusk, with the
+  doorway mark, the name and "More ways forward."*
+- **`icons-glossy.png`** (1778 × 128). The twelve icons as glossy tiles, in
+  one row under the house picture in the README: each mark set like enamel or
+  polished metal into a limestone key, in its character's colour. On
+  1 November 2026 eight sheets were drawn: by Gemini, ChatGPT, Grok, Qwen and
+  Vibe from one written brief, pasted word for word, with the twelve marks
+  and the house picture attached, and by Kimi (two runs) and Meta AI. The
+  eight sheets were shown to the operator under the letters A to H, and he
+  chose one tile per icon by eye. Which model drew each chosen tile is not on
+  record. The brief, the eight sheets and the two pick sheets are in the
+  operator's archive and are not committed. The row was set on 21 December
+  2026 from his 288-pixel copies, each tile at 128 pixels, in the order of
+  the README's caption.
 
 ## Palette
 

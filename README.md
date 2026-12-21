@@ -1,13 +1,4 @@
-![The seven-room house at dusk with the SecondSignal doorway mark in the corner.](docs/assets/social-preview.png)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/secondsignal-mark-dark.svg">
-  <img src="docs/assets/secondsignal-mark.svg" alt="SecondSignal mark: two nested open doorways on one baseline" width="72" height="72">
-</picture>
-
-# SecondSignal
-
-**More ways forward.**
+![SecondSignal: the house at dusk, with the doorway mark, the name and "More ways forward."](docs/assets/secondsignal-banner.png)
 
 SecondSignal is an assistant with seven voices, made to keep a person company
 and to know when company is not what they need. This repository is its policy
@@ -24,7 +15,7 @@ Follow the build. Inspect the design. See what still needs testing.
 
 [![CI](https://github.com/THerigstad/SecondSignal/actions/workflows/ci.yml/badge.svg)](https://github.com/THerigstad/SecondSignal/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/THerigstad/SecondSignal)](https://github.com/THerigstad/SecondSignal/releases)
-[![tests](https://img.shields.io/badge/tests-4%2C206%20%C2%B7%2050%20known%20gaps%20%C2%B7%2017%20recorded%20dissents-brightgreen)](docs/evaluation.md)
+[![tests](https://img.shields.io/badge/tests-4%2C208%20%C2%B7%2050%20known%20gaps%20%C2%B7%2017%20recorded%20dissents-brightgreen)](docs/evaluation.md)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT%20code%20%C2%B7%20CC%20BY--NC--ND%204.0%20characters-blue)](LICENSE-CONTENT)
 
@@ -40,25 +31,12 @@ type leaves the page, and every number on it comes from that run
 
 ![Seven open rooms in a shallow concrete arc, each lit the same warm amber, facing an empty gravel courtyard with one stone bench at dusk. Nobody is seated: which room lights up is decided outside the rooms.](docs/assets/secondsignal-house.png)
 
-<p>
-<img src="docs/assets/icon-the-house.png" alt="The house's icon: two open doorways, a narrower one standing inside a taller one, on one baseline." width="56" height="56">
-<img src="docs/assets/icon-nikki.png" alt="Nikki's icon: five dots that grow as they rise to the right, ending in a small burst of rays." width="56" height="56">
-<img src="docs/assets/icon-cody.png" alt="Cody's icon: a cairn of three smooth stones, stacked and balanced on a level line." width="56" height="56">
-<img src="docs/assets/icon-vandal.png" alt="Vandal's icon: a jester's cap with three drooping, bell-tipped points and one slice shifted sideways, like a glitch." width="56" height="56">
-<img src="docs/assets/icon-seren.png" alt="Seren's icon: one unbroken line that loops loosely, then straightens into an arrow." width="56" height="56">
-<img src="docs/assets/icon-rowan.png" alt="Rowan's icon: a humped footbridge over one round arch, joining two low banks." width="56" height="56">
-<img src="docs/assets/icon-ellis.png" alt="Ellis's icon: boot prints walking up the page." width="56" height="56">
-<img src="docs/assets/icon-willow.png" alt="Willow's icon: a weeping willow, one trunk splitting into two arching boughs hung with long strands." width="56" height="56">
-<img src="docs/assets/icon-narrators.png" alt="The narrators' icon: an open book with blank pages and ribbon bookmarks hanging below its spine." width="56" height="56">
-<img src="docs/assets/icon-orrin.png" alt="Orrin's icon: a heavy square safe with two hinges, two short feet and a small heart where the dial would be." width="56" height="56">
-<img src="docs/assets/icon-aya.png" alt="Aya's icon: two flat lines of still water over one large, smooth stone." width="56" height="56">
-<img src="docs/assets/icon-jr.png" alt="J.R.'s icon: a round pinboard with three pins joined by string into a triangle, the bottom string cut." width="56" height="56">
-</p>
+![The twelve icons, left to right: the house, Nikki, Cody, Vandal, Seren, Rowan, Ellis, Willow, the narrators, Orrin, Aya and J.R.](docs/assets/icons-glossy.png)
 
 Left to right: the house, Nikki, Cody, Vandal, Seren, Rowan, Ellis, Willow,
 the narrators, Orrin, Aya and J.R.
-The characters and how their icons were made are in
-[the guide](docs/guide.md#agent-profiles-are-data).
+The characters are in [the guide](docs/guide.md#agent-profiles-are-data), and
+how each picture was made is in [the picture notes](docs/assets/README.md).
 
 **The thesis in one sentence:** in a system of AI personas, authority over
 what happens next is anchored in sources, not in sentences — safety inferences
@@ -142,7 +120,7 @@ git clone https://github.com/THerigstad/SecondSignal.git
 cd SecondSignal
 pip install -e ".[dev]"
 
-pytest                                  # 4,206 tests: 67 expected failures (50 documented gaps, 17 recorded dissents), the rest pass; no network, no API key
+pytest                                  # 4,208 tests: 67 expected failures (50 documented gaps, 17 recorded dissents), the rest pass; no network, no API key
 python -m secondsignal --roster
 python -m secondsignal "I'm panicking, chest tight, can't breathe"
 python -m secondsignal --json "help me plan the launch"
@@ -232,7 +210,7 @@ table consulted and the language packs that ran.
 | A roster validated at load, its profiles hashed; ten character files, each family character held equal to its profile by a test | Memory across sessions; a safety restriction that outlives its session |
 | The voice: `secondsignal_harness` calls a model only when the record seats a persona, and audits every reply before it is released ([ADR-0029](docs/adr/0029-the-voice-is-a-harness-behind-the-policy-layer.md)) | A recorded run of the voice with a real model; the voice for anyone outside the operator's own circle (it is a prototype, not a product) |
 | Labeled eval cases run in CI: 693 inventoried in a case manifest, 300 of them external reviewer fixtures kept verbatim, 50 documented gaps and 17 recorded dissents; 71 deferred fixtures stored and not run; a runner that plays every multi-turn trajectory through the real pipeline | A human-authored, human-reviewed trajectory; intake and provenance; the ledger and the interlock |
-| English and a native Spanish pack (`unreviewed`) with verified resource rows; a machine-checked register of every design decision; 4,206 tests, no network or API key required | Any other language; clinical review of any lexicon |
+| English and a native Spanish pack (`unreviewed`) with verified resource rows; a machine-checked register of every design decision; 4,208 tests, no network or API key required | Any other language; clinical review of any lexicon |
 
 Every item, with its detail, is in the [full status table](docs/guide.md#status-in-full).
 

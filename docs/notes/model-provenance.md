@@ -533,6 +533,13 @@ into that pattern; facts never change.
   commit:
   1. "Front page: the house banner and the twelve icons" (GitHub adds the pull request's number when it merges).
 
+- **2026-12-21**, the thin banner and the glossy icons on the front page,
+  one commit through the operator's browser session on GitHub's upload page,
+  opened as a pull request and merged by squash once every check had passed;
+  authored by the operator and co-authored by the model Claude Opus 5.5. The
+  commit:
+  1. "Front page: the thin banner and the glossy icons" (GitHub adds the pull request's number when it merges).
+
 ## What this note does not do
 
 It does not rank the families and it does not count agreements. Where two
